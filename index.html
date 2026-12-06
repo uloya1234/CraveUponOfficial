@@ -674,7 +674,7 @@ h3.display { font-size: clamp(1.5rem, 2.5vw, 2rem); }
   font-style: italic; color: var(--choc-2); margin: 24px 0;
 }
 
-/* ===== SETTINGS PAGE (NEW) ===== */
+/* ===== SETTINGS PAGE ===== */
 .settings-hero { padding: 160px 0 60px; text-align: center; }
 .settings-hero .lede { margin: 0 auto; }
 .settings-wrap { padding: 20px 0 120px; max-width: 820px; margin: 0 auto; }
@@ -745,7 +745,7 @@ body.mode-dark .settings-note { background: rgba(198,138,84,0.15); color: rgba(2
   .switch { align-self: flex-end; }
 }
 
-/* ===== SOCIAL PAGE (NEW) ===== */
+/* ===== SOCIAL PAGE ===== */
 .social-hero { padding: 160px 0 60px; text-align: center; }
 .social-hero .display { max-width: 900px; margin: 0 auto 24px; }
 .social-hero .lede { margin: 0 auto; }
@@ -858,8 +858,6 @@ body.mode-dark .settings-note { background: rgba(198,138,84,0.15); color: rgba(2
 /* ===== REVEAL ===== */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s cubic-bezier(0.2,0.8,0.2,1), transform 0.8s cubic-bezier(0.2,0.8,0.2,1); }
 .reveal.visible { opacity: 1; transform: none; }
-
-/* Scroll-3D transforms applied by JS via inline style; keep base state stable */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -1344,7 +1342,7 @@ body.mode-dark .settings-note { background: rgba(198,138,84,0.15); color: rgba(2
   </div>
 </section>
 
-<!-- ============ SOCIAL (NEW) ============ -->
+<!-- ============ SOCIAL ============ -->
 <section class="view" data-view="social">
   <div class="social-hero">
     <div class="container">
@@ -1428,7 +1426,7 @@ body.mode-dark .settings-note { background: rgba(198,138,84,0.15); color: rgba(2
   </div>
 </section>
 
-<!-- ============ SETTINGS (NEW) ============ -->
+<!-- ============ SETTINGS ============ -->
 <section class="view" data-view="settings">
   <div class="settings-hero">
     <div class="container">
@@ -1622,10 +1620,10 @@ body.mode-dark .settings-note { background: rgba(198,138,84,0.15); color: rgba(2
 
 <script type="module">
 /* =========================================================
-   CONFIGURATION — replace before going live
+   CONFIGURATION — live Formspree endpoints
    ========================================================= */
-const CONTACT_ENDPOINT    = "https://formspree.io/f/YOUR_CONTACT_FORM_ID";
-const NEWSLETTER_ENDPOINT = "https://formspree.io/f/YOUR_NEWSLETTER_FORM_ID";
+const CONTACT_ENDPOINT    = "https://formspree.io/f/mjyrvlok";
+const NEWSLETTER_ENDPOINT = "https://formspree.io/f/xdezobda";
 
 /* =========================================================
    SETTINGS — single source of truth
@@ -1681,7 +1679,6 @@ function updateSetting(key, value) {
   applySettings();
 }
 
-/* Wire up the settings switches */
 document.querySelectorAll('.switch[data-setting]').forEach(sw => {
   sw.addEventListener('click', () => {
     const key = sw.dataset.setting;
@@ -1689,13 +1686,9 @@ document.querySelectorAll('.switch[data-setting]').forEach(sw => {
   });
 });
 
-/* Theme toggle in nav */
 themeToggle.addEventListener('click', () => updateSetting('darkMode', !settings.darkMode));
-
-/* 3D toggle in nav */
 toggle3D.addEventListener('click', () => updateSetting('mode3D', !settings.mode3D));
 
-/* Clear all local data */
 document.getElementById('clear-data').addEventListener('click', () => {
   if (!confirm('Clear all saved preferences and reset to defaults? This cannot be undone.')) return;
   try { localStorage.removeItem(SETTINGS_KEY); } catch {}
@@ -1734,7 +1727,6 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && fullscreenMenu.classList.contains('open')) closeMenu();
 });
 
-/* Menu parallax: chips follow mouse at different depths */
 fullscreenMenu.addEventListener('pointermove', (e) => {
   const rect = fullscreenMenu.getBoundingClientRect();
   const x = (e.clientX - rect.left) / rect.width - 0.5;
@@ -1745,7 +1737,6 @@ fullscreenMenu.addEventListener('pointermove', (e) => {
   });
 });
 
-/* Individual link 3D tilt on hover */
 fullscreenLinks.forEach(link => {
   link.addEventListener('pointermove', (e) => {
     const rect = link.getBoundingClientRect();
@@ -1759,7 +1750,7 @@ fullscreenLinks.forEach(link => {
 });
 
 /* =========================================================
-   NAV BAR 3D PARALLAX — logo + scroll tilt
+   NAV BAR 3D PARALLAX
    ========================================================= */
 const siteNav = document.getElementById('site-nav');
 const navLogo = document.getElementById('nav-logo');
@@ -1774,7 +1765,6 @@ siteNav.addEventListener('pointerleave', () => {
   navLogo.style.transform = '';
 });
 
-/* Nav scroll tilt: subtle rotate based on velocity */
 let lastScrollY = 0;
 let navVelocity = 0;
 window.addEventListener('scroll', () => {
@@ -1791,7 +1781,6 @@ function navTiltLoop() {
 }
 navTiltLoop();
 
-/* Nav link hover 3D tilt following cursor */
 document.querySelectorAll('.nav-link').forEach(link => {
   link.addEventListener('pointermove', (e) => {
     const rect = link.getBoundingClientRect();
@@ -1853,7 +1842,6 @@ function observeReveals() {
   });
 }
 
-/* Number counters */
 const counterObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -1883,7 +1871,6 @@ function refreshCounters() {
   });
 }
 
-/* Scroll progress */
 const progressBar = document.getElementById('scroll-progress');
 function updateProgress() {
   const h = document.documentElement;
@@ -1894,7 +1881,6 @@ function updateProgress() {
 window.addEventListener('scroll', updateProgress, { passive: true });
 window.addEventListener('resize', updateProgress);
 
-/* Nav condensed */
 function updateNav() {
   if (window.scrollY > 40) siteNav.classList.add('scrolled');
   else siteNav.classList.remove('scrolled');
@@ -1902,7 +1888,7 @@ function updateNav() {
 window.addEventListener('scroll', updateNav, { passive: true });
 
 /* =========================================================
-   Card 3D TILT on hover
+   Card 3D TILT
    ========================================================= */
 document.querySelectorAll('.tilt').forEach(card => {
   let rect = null;
@@ -1924,7 +1910,6 @@ document.querySelectorAll('.tilt').forEach(card => {
   });
 });
 
-/* Social card 3D tilt */
 const instagramCard = document.getElementById('instagram-card');
 if (instagramCard) {
   let rect = null;
@@ -1941,7 +1926,6 @@ if (instagramCard) {
   });
 }
 
-/* Magnetic buttons */
 document.querySelectorAll('.magnetic').forEach(btn => {
   let raf = null;
   btn.addEventListener('pointermove', (e) => {
@@ -1960,7 +1944,7 @@ document.querySelectorAll('.magnetic').forEach(btn => {
 });
 
 /* =========================================================
-   SCROLL PARALLAX + SCROLL-3D (NEW)
+   SCROLL PARALLAX + SCROLL-3D
    ========================================================= */
 const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
 const scroll3dEls = Array.from(document.querySelectorAll('[data-scroll-3d]'));
@@ -1969,7 +1953,6 @@ let ticking = false;
 function updateScrollEffects() {
   const vh = window.innerHeight;
 
-  /* Vertical parallax */
   parallaxEls.forEach(el => {
     if (!el.offsetParent) return;
     const rect = el.getBoundingClientRect();
@@ -2043,7 +2026,7 @@ function heroParallaxLoop() {
 heroParallaxLoop();
 
 /* =========================================================
-   FORMS
+   FORMS — live endpoints
    ========================================================= */
 function validateEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
 
@@ -2057,11 +2040,6 @@ newsletterForm.addEventListener('submit', async (e) => {
   if (honeypot) return;
   if (!validateEmail(email)) {
     newsletterMsg.textContent = 'Please enter a valid email address.';
-    newsletterMsg.className = 'form-msg error';
-    return;
-  }
-  if (NEWSLETTER_ENDPOINT.includes('YOUR_NEWSLETTER_FORM_ID')) {
-    newsletterMsg.textContent = 'Newsletter endpoint not configured yet. Please set NEWSLETTER_ENDPOINT in the code. (See setup instructions.)';
     newsletterMsg.className = 'form-msg error';
     return;
   }
@@ -2115,11 +2093,6 @@ contactForm.addEventListener('submit', async (e) => {
   contactMsg.textContent = '';
   contactMsg.className = 'form-msg';
   if (hasError) return;
-  if (CONTACT_ENDPOINT.includes('YOUR_CONTACT_FORM_ID')) {
-    contactMsg.textContent = 'Contact endpoint not configured yet. Please set CONTACT_ENDPOINT in the code. (See setup instructions.)';
-    contactMsg.className = 'form-msg error';
-    return;
-  }
   const submitBtn = contactForm.querySelector('button[type="submit"]');
   submitBtn.disabled = true;
   contactMsg.textContent = 'Sending…';
@@ -2290,7 +2263,6 @@ function initCookieScene() {
     }
   }
 
-  // Particles
   const particleGeo = new THREE.BufferGeometry();
   const particleCount = 90;
   const positions = new Float32Array(particleCount * 3);
@@ -2380,7 +2352,6 @@ function initCookieScene() {
 applySettings();
 navigate();
 initCookieScene();
-// Re-apply so the 3D scene picks up the initial mode3D setting
 applySettings();
 updateProgress();
 observeReveals();
