@@ -1,1 +1,2406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRAVEUPON — Your Favorites, Reimagined.</title>
+<meta name="description" content="CRAVEUPON makes better-for-you versions of the snacks you already love. Same nostalgic feeling, a fresh new approach.">
+<meta name="theme-color" content="#FBF7EE">
 
+<!-- Open Graph -->
+<meta property="og:title" content="CRAVEUPON — Your Favorites, Reimagined.">
+<meta property="og:description" content="Better-for-you versions of the snacks you already love. Same nostalgic feeling, a fresh new approach.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://craveupon.com/">
+
+<!-- Favicon: cookie -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23C68A54'/%3E%3Ccircle cx='35' cy='35' r='6' fill='%232A1608'/%3E%3Ccircle cx='65' cy='40' r='7' fill='%232A1608'/%3E%3Ccircle cx='50' cy='65' r='6' fill='%232A1608'/%3E%3Ccircle cx='30' cy='65' r='5' fill='%232A1608'/%3E%3Ccircle cx='70' cy='65' r='5' fill='%232A1608'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500;1,9..144,600;1,9..144,700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+</script>
+
+<style>
+:root {
+  --cream: #FBF7EE;
+  --cream-2: #F4EAD7;
+  --beige: #EBDFC8;
+  --choc: #2B1810;
+  --choc-2: #4A2A1A;
+  --choc-3: #5C3A24;
+  --caramel: #C68A54;
+  --caramel-2: #B3663A;
+  --green: #4A7C59;
+  --green-2: #6BA278;
+  --green-soft: #DCE7D6;
+  --orange: #E87A3A;
+  --yellow: #E5B34C;
+  --muted: #7A6656;
+  --border: rgba(43, 24, 16, 0.10);
+  --border-strong: rgba(43, 24, 16, 0.18);
+  --shadow-sm: 0 2px 8px rgba(43, 24, 16, 0.06);
+  --shadow-md: 0 12px 32px rgba(43, 24, 16, 0.10);
+  --shadow-lg: 0 30px 60px -20px rgba(43, 24, 16, 0.25);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius: 20px;
+  --radius-lg: 32px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--choc);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background 0.6s ease;
+}
+
+body.mode-3d {
+  background: #14100c;
+  color: #F5EDDD;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+::selection { background: var(--choc); color: var(--cream); }
+
+/* ---- Nav ---- */
+.site-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(251, 247, 238, 0.75);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+body.mode-3d .site-nav {
+  background: rgba(20, 16, 12, 0.75);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nav-logo svg { width: 28px; height: 28px; }
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 6px;
+  background: var(--cream-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+body.mode-3d .nav-links {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: background 0.25s ease, color 0.25s ease;
+  white-space: nowrap;
+}
+
+.nav-link:hover, .nav-link.active {
+  background: var(--choc);
+  color: var(--cream);
+}
+
+body.mode-3d .nav-link { color: rgba(245, 237, 221, 0.65); }
+body.mode-3d .nav-link:hover, body.mode-3d .nav-link.active {
+  background: var(--caramel);
+  color: #14100c;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.toggle-3d {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--cream-2);
+  border: 1px solid var(--border-strong);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--choc);
+  transition: all 0.25s ease;
+}
+
+.toggle-3d:hover { background: var(--beige); }
+
+body.mode-3d .toggle-3d {
+  background: var(--caramel);
+  color: #14100c;
+  border-color: var(--caramel);
+}
+
+.toggle-3d .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: background 0.25s ease;
+}
+
+body.mode-3d .toggle-3d .dot {
+  background: #14100c;
+  box-shadow: 0 0 8px #14100c;
+}
+
+.menu-toggle {
+  display: none;
+  width: 42px; height: 42px;
+  border-radius: 999px;
+  background: var(--cream-2);
+  border: 1px solid var(--border-strong);
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 16px; height: 2px;
+  background: var(--choc);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.menu-toggle span::before,
+.menu-toggle span::after {
+  content: '';
+  position: absolute;
+  left: 0; width: 16px; height: 2px;
+  background: var(--choc);
+  transition: all 0.3s ease;
+}
+
+.menu-toggle span::before { top: -5px; }
+.menu-toggle span::after { top: 5px; }
+
+@media (max-width: 900px) {
+  .nav-links {
+    position: fixed;
+    top: 76px; left: 16px; right: 16px;
+    flex-direction: column;
+    padding: 12px;
+    background: var(--cream);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-lg);
+    border-radius: 24px;
+    transform: translateY(-20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+  }
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .nav-link { width: 100%; text-align: left; padding: 12px 18px; }
+  .menu-toggle { display: flex; }
+}
+
+/* ---- Views ---- */
+#app { position: relative; }
+.view { display: none; }
+.view.active { display: block; animation: viewIn 0.5s ease; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---- Layout ---- */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.section { padding: 120px 0; position: relative; }
+.section-tight { padding: 80px 0; }
+
+@media (max-width: 768px) {
+  .section { padding: 72px 0; }
+  .section-tight { padding: 56px 0; }
+}
+
+/* ---- Typography ---- */
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--caramel-2);
+  margin-bottom: 20px;
+}
+
+body.mode-3d .eyebrow { color: var(--caramel); }
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+
+h1.display { font-size: clamp(2.75rem, 7vw, 6rem); }
+h2.display { font-size: clamp(2.25rem, 5vw, 4rem); }
+h3.display { font-size: clamp(1.5rem, 2.5vw, 2rem); }
+
+.display em { font-style: italic; font-weight: 500; color: var(--caramel-2); }
+body.mode-3d .display em { color: var(--caramel); }
+
+.lede {
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 60ch;
+}
+body.mode-3d .lede { color: rgba(245, 237, 221, 0.7); }
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 28px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+.btn-primary {
+  background: var(--choc);
+  color: var(--cream);
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(43, 24, 16, 0.22);
+}
+body.mode-3d .btn-primary {
+  background: var(--caramel);
+  color: #14100c;
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--choc);
+  border-color: var(--border-strong);
+}
+.btn-secondary:hover {
+  background: var(--cream-2);
+  transform: translateY(-3px);
+}
+body.mode-3d .btn-secondary {
+  color: #F5EDDD;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+body.mode-3d .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ---- Hero ---- */
+.hero {
+  min-height: 100vh;
+  padding: 130px 0 60px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero .container {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  width: 100%;
+}
+
+.hero-copy .eyebrow { margin-bottom: 24px; }
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.75rem, 6.5vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  margin-bottom: 28px;
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--caramel-2);
+  display: inline-block;
+  position: relative;
+}
+body.mode-3d .hero-title em { color: var(--caramel); }
+
+.hero-sub {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 480px;
+  margin-bottom: 36px;
+}
+body.mode-3d .hero-sub { color: rgba(245, 237, 221, 0.75); }
+
+.hero-ctas {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 620px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(198, 138, 84, 0.18) 0%, transparent 65%);
+  transition: background 0.6s ease;
+}
+
+body.mode-3d .hero-stage {
+  background: radial-gradient(circle at 50% 50%, rgba(232, 122, 58, 0.35) 0%, rgba(20, 16, 12, 0) 70%);
+}
+
+.cookie-canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  touch-action: none;
+}
+
+.cookie-fallback {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-stage.no-webgl .cookie-canvas { display: none; }
+.hero-stage.no-webgl .cookie-fallback { display: flex; }
+
+/* Ambient decorative blobs */
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.6s ease;
+}
+.hero::before {
+  width: 480px; height: 480px;
+  background: rgba(232, 122, 58, 0.18);
+  top: -80px; right: -120px;
+}
+.hero::after {
+  width: 380px; height: 380px;
+  background: rgba(74, 124, 89, 0.15);
+  bottom: -100px; left: -100px;
+}
+body.mode-3d .hero::before,
+body.mode-3d .hero::after { opacity: 0.35; }
+
+.hero .container { position: relative; z-index: 1; }
+
+@media (max-width: 900px) {
+  .hero { padding-top: 110px; }
+  .hero .container { grid-template-columns: 1fr; gap: 48px; }
+  .hero-stage { max-width: 420px; margin: 0 auto; }
+  .hero-copy { text-align: center; }
+  .hero-sub { margin-left: auto; margin-right: auto; }
+  .hero-ctas { justify-content: center; }
+}
+
+/* ---- Section headings ---- */
+.section-head {
+  max-width: 720px;
+  margin-bottom: 64px;
+}
+.section-head.center { text-align: center; margin-left: auto; margin-right: auto; }
+
+/* ---- Brand intro ---- */
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .intro-grid { grid-template-columns: 1fr; gap: 48px; }
+}
+
+.intro-visual {
+  aspect-ratio: 4/5;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--beige) 0%, var(--cream-2) 100%);
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.mode-3d .intro-visual {
+  background: linear-gradient(135deg, #2a1e14 0%, #1a1209 100%);
+}
+
+.intro-visual .cookie-art { width: 80%; }
+
+body.mode-3d .intro-visual .cookie-art {
+  filter: drop-shadow(0 20px 40px rgba(232, 122, 58, 0.4));
+}
+
+.intro-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+
+body.mode-3d .intro-stats { border-color: rgba(255, 255, 255, 0.1); }
+
+.stat .stat-num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2rem;
+  color: var(--caramel-2);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+body.mode-3d .stat .stat-num { color: var(--caramel); }
+
+.stat .stat-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+body.mode-3d .stat .stat-label { color: rgba(245, 237, 221, 0.6); }
+
+/* ---- Featured product ---- */
+.featured {
+  background: linear-gradient(180deg, var(--cream-2) 0%, var(--cream) 100%);
+  border-radius: var(--radius-lg);
+  padding: 80px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+body.mode-3d .featured {
+  background: linear-gradient(180deg, #221812 0%, #14100c 100%);
+}
+
+.featured-art {
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  background: radial-gradient(circle at 50% 40%, #F5EDDD 0%, var(--beige) 100%);
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+}
+body.mode-3d .featured-art {
+  background: radial-gradient(circle at 50% 40%, #3a2818 0%, #1f140b 100%);
+}
+.featured-art svg { width: 90%; }
+
+.featured-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+body.mode-3d .featured-badge {
+  background: rgba(107, 162, 120, 0.2);
+  color: var(--green-2);
+}
+
+.featured-badge .pulse {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.4); }
+}
+
+@media (max-width: 900px) {
+  .featured { grid-template-columns: 1fr; padding: 48px 32px; gap: 40px; }
+}
+
+/* ---- Product grid ---- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 1024px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .product-grid { grid-template-columns: 1fr; } }
+
+.product-card {
+  background: var(--cream-2);
+  border-radius: var(--radius);
+  padding: 28px;
+  border: 1px solid var(--border);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+body.mode-3d .product-card {
+  background: #221812;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-strong);
+}
+
+.product-card:hover .product-art {
+  transform: scale(1.06) rotate(-3deg);
+}
+
+.product-art {
+  aspect-ratio: 1;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  padding: 20px;
+  background: var(--cream);
+}
+body.mode-3d .product-art { background: #2c1e14; }
+
+.product-art svg { width: 80%; }
+
+.product-status {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  width: fit-content;
+}
+.status-live { background: var(--green-soft); color: var(--green); }
+.status-soon { background: var(--beige); color: var(--choc-2); }
+body.mode-3d .status-live { background: rgba(107, 162, 120, 0.22); color: var(--green-2); }
+body.mode-3d .status-soon { background: rgba(235, 223, 200, 0.12); color: var(--beige); }
+
+.product-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.product-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+body.mode-3d .product-desc { color: rgba(245, 237, 221, 0.6); }
+
+/* ---- Philosophy ---- */
+.philosophy {
+  background: var(--choc);
+  color: var(--cream);
+  padding: 100px 0;
+  border-radius: var(--radius-lg);
+  margin: 0 24px;
+}
+
+body.mode-3d .philosophy {
+  background: #1a120a;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.philosophy .container { text-align: center; max-width: 900px; }
+
+.philosophy .display {
+  color: var(--cream);
+  margin-bottom: 32px;
+}
+.philosophy .display em { color: var(--caramel); }
+
+.philosophy .lede {
+  color: rgba(251, 247, 238, 0.75);
+  margin: 0 auto;
+  max-width: 680px;
+  font-size: 1.15rem;
+}
+
+.philosophy-quote {
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(251, 247, 238, 0.15);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  color: var(--caramel);
+}
+
+/* ---- Newsletter ---- */
+.newsletter {
+  background: linear-gradient(135deg, var(--beige) 0%, var(--cream-2) 100%);
+  border-radius: var(--radius-lg);
+  padding: 80px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+body.mode-3d .newsletter {
+  background: linear-gradient(135deg, #2a1e14 0%, #1a1209 100%);
+}
+
+.newsletter .display { margin-bottom: 16px; }
+.newsletter .lede { margin: 0 auto 40px; }
+
+.newsletter-form {
+  display: flex;
+  gap: 12px;
+  max-width: 500px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.newsletter-form input[type="email"] {
+  flex: 1;
+  padding: 18px 24px;
+  border-radius: 999px;
+  border: 2px solid var(--border-strong);
+  background: var(--cream);
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--choc);
+  outline: none;
+  transition: border-color 0.25s ease;
+  min-width: 0;
+}
+
+.newsletter-form input[type="email"]:focus {
+  border-color: var(--caramel);
+}
+
+body.mode-3d .newsletter-form input[type="email"] {
+  background: #14100c;
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #F5EDDD;
+}
+
+.newsletter-form button {
+  padding: 18px 28px;
+  border-radius: 999px;
+  background: var(--choc);
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  white-space: nowrap;
+}
+
+.newsletter-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(43, 24, 16, 0.22);
+}
+
+body.mode-3d .newsletter-form button { background: var(--caramel); color: #14100c; }
+
+.form-msg {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  min-height: 22px;
+}
+.form-msg.error { color: #C43E2E; }
+.form-msg.success { color: var(--green); }
+body.mode-3d .form-msg.success { color: var(--green-2); }
+
+@media (max-width: 560px) {
+  .newsletter { padding: 56px 28px; }
+  .newsletter-form { flex-direction: column; }
+}
+
+/* ---- Final CTA ---- */
+.final-cta {
+  text-align: center;
+  padding: 100px 0;
+}
+
+.final-cta .display { margin-bottom: 32px; max-width: 900px; margin-left: auto; margin-right: auto; }
+
+/* ---- Story page ---- */
+.story-hero {
+  padding: 160px 0 80px;
+  text-align: center;
+}
+
+.story-hero .display { max-width: 900px; margin: 0 auto 32px; }
+.story-hero .lede { margin: 0 auto; }
+
+.story-section {
+  padding: 80px 0;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.story-section.reverse { grid-template-columns: 1.2fr 1fr; }
+.story-section.reverse .story-visual { order: -1; }
+
+.story-visual {
+  aspect-ratio: 1;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--cream-2) 0%, var(--beige) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  box-shadow: var(--shadow-md);
+}
+
+body.mode-3d .story-visual {
+  background: linear-gradient(135deg, #2a1e14 0%, #1a1209 100%);
+}
+
+.story-visual svg { width: 70%; }
+
+.story-copy h2 { margin-bottom: 20px; }
+.story-copy p { color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 16px; }
+body.mode-3d .story-copy p { color: rgba(245, 237, 221, 0.7); }
+
+@media (max-width: 900px) {
+  .story-section, .story-section.reverse { grid-template-columns: 1fr; gap: 40px; }
+  .story-section.reverse .story-visual { order: 0; }
+}
+
+/* ---- Mission page ---- */
+.mission-hero {
+  padding: 160px 0 100px;
+  text-align: center;
+}
+
+.mission-hero .display { max-width: 1000px; margin: 0 auto 32px; }
+
+.mission-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  padding: 80px 0;
+}
+
+.pillar {
+  padding: 40px 32px;
+  border-radius: var(--radius);
+  background: var(--cream-2);
+  border: 1px solid var(--border);
+}
+
+body.mode-3d .pillar {
+  background: #221812;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.pillar-icon {
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  background: var(--choc);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 24px;
+}
+
+body.mode-3d .pillar-icon { background: var(--caramel); color: #14100c; }
+
+.pillar h3 { margin-bottom: 12px; }
+.pillar p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+body.mode-3d .pillar p { color: rgba(245, 237, 221, 0.65); }
+
+@media (max-width: 900px) {
+  .mission-pillars { grid-template-columns: 1fr; }
+}
+
+/* ---- Snacks page ---- */
+.snacks-hero {
+  padding: 160px 0 80px;
+  text-align: center;
+}
+
+.snacks-hero .display { max-width: 900px; margin: 0 auto 24px; }
+
+.snack-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  padding: 80px 0;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+body.mode-3d .snack-row { border-color: rgba(255, 255, 255, 0.08); }
+
+.snack-row:last-child { border-bottom: none; }
+
+.snack-row.reverse { grid-template-columns: 1.2fr 1fr; }
+.snack-row.reverse .snack-visual { order: -1; }
+
+.snack-visual {
+  aspect-ratio: 1;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at 50% 40%, var(--cream-2) 0%, var(--beige) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  box-shadow: var(--shadow-md);
+}
+
+body.mode-3d .snack-visual {
+  background: radial-gradient(circle at 50% 40%, #2a1e14 0%, #1a1209 100%);
+}
+
+.snack-visual svg { width: 80%; }
+
+.snack-copy .product-status { margin-bottom: 20px; }
+.snack-copy h2 { margin-bottom: 20px; }
+.snack-copy p { color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 16px; }
+body.mode-3d .snack-copy p { color: rgba(245, 237, 221, 0.7); }
+
+@media (max-width: 900px) {
+  .snack-row, .snack-row.reverse { grid-template-columns: 1fr; gap: 32px; padding: 56px 0; }
+  .snack-row.reverse .snack-visual { order: 0; }
+}
+
+/* ---- Contact page ---- */
+.contact-hero {
+  padding: 160px 0 60px;
+  text-align: center;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  padding: 60px 0 120px;
+  align-items: start;
+}
+
+.contact-info h2 { margin-bottom: 24px; }
+.contact-info p { color: var(--muted); margin-bottom: 32px; font-size: 1.05rem; line-height: 1.7; }
+body.mode-3d .contact-info p { color: rgba(245, 237, 221, 0.7); }
+
+.contact-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+
+body.mode-3d .contact-info-list { border-color: rgba(255, 255, 255, 0.1); }
+
+.contact-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-info-item .label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.contact-info-item .value {
+  font-size: 1rem;
+  color: var(--choc);
+  font-weight: 500;
+}
+
+body.mode-3d .contact-info-item .value { color: #F5EDDD; }
+
+.contact-info-item .value.placeholder { color: var(--muted); font-style: italic; font-weight: 400; }
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  background: var(--cream-2);
+  border: 1px solid var(--border);
+}
+
+body.mode-3d .contact-form {
+  background: #221812;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-row label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--choc);
+}
+
+body.mode-3d .form-row label { color: #F5EDDD; }
+
+.form-row input,
+.form-row textarea {
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 2px solid var(--border-strong);
+  background: var(--cream);
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--choc);
+  outline: none;
+  transition: border-color 0.2s ease;
+  resize: vertical;
+}
+
+.form-row input:focus,
+.form-row textarea:focus { border-color: var(--caramel); }
+
+.form-row input.invalid,
+.form-row textarea.invalid { border-color: #C43E2E; }
+
+body.mode-3d .form-row input,
+body.mode-3d .form-row textarea {
+  background: #14100c;
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #F5EDDD;
+}
+
+.form-row .error-text {
+  font-size: 0.8rem;
+  color: #C43E2E;
+  min-height: 16px;
+}
+
+.contact-form .btn-primary { align-self: flex-start; margin-top: 8px; }
+
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; padding: 40px 0 80px; }
+  .contact-form { padding: 28px; }
+}
+
+/* ---- Legal pages ---- */
+.legal-page {
+  padding: 160px 0 100px;
+}
+
+.legal-page h1 { margin-bottom: 40px; }
+.legal-page h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin: 40px 0 16px;
+  letter-spacing: -0.02em;
+}
+.legal-page p {
+  color: var(--muted);
+  margin-bottom: 16px;
+  line-height: 1.7;
+}
+body.mode-3d .legal-page p { color: rgba(245, 237, 221, 0.7); }
+.legal-page .note {
+  padding: 20px 24px;
+  border-left: 4px solid var(--caramel);
+  background: var(--cream-2);
+  border-radius: 8px;
+  font-style: italic;
+  color: var(--choc-2);
+  margin: 24px 0;
+}
+body.mode-3d .legal-page .note {
+  background: #221812;
+  color: var(--beige);
+}
+
+/* ---- Footer ---- */
+.site-footer {
+  background: var(--choc);
+  color: var(--cream);
+  padding: 80px 0 40px;
+  margin-top: 80px;
+}
+
+body.mode-3d .site-footer {
+  background: #0f0a06;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid rgba(251, 247, 238, 0.1);
+}
+
+.footer-brand .nav-logo {
+  font-size: 1.75rem;
+  margin-bottom: 16px;
+  color: var(--cream);
+}
+
+.footer-brand p {
+  color: rgba(251, 247, 238, 0.55);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+.footer-col h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  color: var(--cream);
+  letter-spacing: 0.02em;
+}
+
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-col a {
+  color: rgba(251, 247, 238, 0.6);
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.footer-col a:hover { color: var(--caramel); }
+
+.footer-bottom {
+  padding-top: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: rgba(251, 247, 238, 0.45);
+  font-size: 0.85rem;
+}
+
+.footer-bottom-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-bottom-links a {
+  color: rgba(251, 247, 238, 0.45);
+  transition: color 0.2s ease;
+}
+
+.footer-bottom-links a:hover { color: var(--caramel); }
+
+@media (max-width: 900px) {
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 480px) {
+  .footer-top { grid-template-columns: 1fr; }
+}
+
+/* ---- Reveal on scroll ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="site-nav">
+  <a href="#/" class="nav-logo">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="42" fill="#C68A54"/>
+      <circle cx="35" cy="35" r="6" fill="#2A1608"/>
+      <circle cx="65" cy="40" r="7" fill="#2A1608"/>
+      <circle cx="50" cy="65" r="6" fill="#2A1608"/>
+      <circle cx="30" cy="65" r="5" fill="#2A1608"/>
+      <circle cx="70" cy="65" r="5" fill="#2A1608"/>
+    </svg>
+    CRAVEUPON
+  </a>
+
+  <nav class="nav-links" id="nav-links">
+    <a href="#/" class="nav-link active">Home</a>
+    <a href="#/story" class="nav-link">Our Story</a>
+    <a href="#/snacks" class="nav-link">Our Snacks</a>
+    <a href="#/mission" class="nav-link">Our Mission</a>
+    <a href="#/contact" class="nav-link">Contact</a>
+  </nav>
+
+  <div class="nav-actions">
+    <button class="toggle-3d" id="toggle-3d" aria-pressed="false" title="Toggle immersive 3D mode">
+      <span class="dot"></span>
+      <span id="toggle-3d-label">3D MODE</span>
+    </button>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main id="app">
+
+<!-- ============ HOME ============ -->
+<section class="view active" data-view="home">
+  <div class="hero">
+    <div class="container">
+      <div class="hero-copy">
+        <span class="eyebrow">Better-for-you snacks, reimagined</span>
+        <h1 class="hero-title">Your favorites, <em>reimagined.</em></h1>
+        <p class="hero-sub">Better-for-you versions of the snacks you already love. Same nostalgic feeling, a fresh new approach.</p>
+        <div class="hero-ctas">
+          <a href="#/snacks" class="btn btn-primary">Explore Our Snacks →</a>
+          <a href="#/story" class="btn btn-secondary">Discover Our Story</a>
+        </div>
+      </div>
+      <div class="hero-stage" id="hero-stage">
+        <div class="cookie-canvas" id="cookie-canvas"></div>
+        <div class="cookie-fallback">
+          <svg viewBox="0 0 200 200" width="80%">
+            <defs>
+              <radialGradient id="cgHero" cx="38%" cy="30%">
+                <stop offset="0" stop-color="#E5B584"/>
+                <stop offset="0.5" stop-color="#C68A54"/>
+                <stop offset="1" stop-color="#8E5A30"/>
+              </radialGradient>
+            </defs>
+            <path d="M100 22 C 148 22, 180 52, 182 95 C 184 135, 156 172, 114 182 C 74 191, 34 178, 22 140 C 10 102, 22 56, 58 32 C 72 24, 86 22, 100 22 Z" fill="url(#cgHero)"/>
+            <g fill="#2A1608">
+              <ellipse cx="72" cy="68" rx="9" ry="8"/>
+              <ellipse cx="122" cy="58" rx="11" ry="9"/>
+              <ellipse cx="148" cy="98" rx="8" ry="9"/>
+              <ellipse cx="92" cy="108" rx="10" ry="8"/>
+              <ellipse cx="132" cy="134" rx="9" ry="8"/>
+              <ellipse cx="66" cy="138" rx="8" ry="9"/>
+              <ellipse cx="108" cy="152" rx="7" ry="7"/>
+              <ellipse cx="48" cy="102" rx="6" ry="7"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brand Intro -->
+  <div class="section">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="intro-copy reveal">
+          <span class="eyebrow">Snacking, rethought</span>
+          <h2 class="display" style="margin-bottom: 24px;">We rebuild the treats you <em>already love.</em></h2>
+          <p class="lede" style="margin-bottom: 16px;">CRAVEUPON is a modern snack company making better-for-you versions of the treats people already know. We create healthier takes on everyday favorites without losing the delicious flavors, satisfying textures, or nostalgic feel that make them special.</p>
+          <p class="lede">At CRAVEUPON, we believe enjoying your favorite snacks and making more thoughtful food choices should go hand in hand.</p>
+          <div class="intro-stats">
+            <div class="stat">
+              <div class="stat-num">01</div>
+              <div class="stat-label">Product line in development</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">04</div>
+              <div class="stat-label">Snack categories planned</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">∞</div>
+              <div class="stat-label">Favorites still to reimagine</div>
+            </div>
+          </div>
+        </div>
+        <div class="intro-visual reveal">
+          <svg class="cookie-art" viewBox="0 0 200 200">
+            <defs>
+              <radialGradient id="cgIntro" cx="38%" cy="30%">
+                <stop offset="0" stop-color="#E5B584"/>
+                <stop offset="0.5" stop-color="#C68A54"/>
+                <stop offset="1" stop-color="#8E5A30"/>
+              </radialGradient>
+            </defs>
+            <path d="M100 22 C 148 22, 180 52, 182 95 C 184 135, 156 172, 114 182 C 74 191, 34 178, 22 140 C 10 102, 22 56, 58 32 C 72 24, 86 22, 100 22 Z" fill="url(#cgIntro)"/>
+            <g fill="#2A1608">
+              <ellipse cx="72" cy="68" rx="9" ry="8"/>
+              <ellipse cx="122" cy="58" rx="11" ry="9"/>
+              <ellipse cx="148" cy="98" rx="8" ry="9"/>
+              <ellipse cx="92" cy="108" rx="10" ry="8"/>
+              <ellipse cx="132" cy="134" rx="9" ry="8"/>
+              <ellipse cx="66" cy="138" rx="8" ry="9"/>
+              <ellipse cx="108" cy="152" rx="7" ry="7"/>
+              <ellipse cx="48" cy="102" rx="6" ry="7"/>
+              <ellipse cx="108" cy="34" rx="6" ry="5"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Product -->
+  <div class="section-tight">
+    <div class="container">
+      <div class="featured reveal">
+        <div class="featured-art">
+          <svg viewBox="0 0 200 200">
+            <defs>
+              <radialGradient id="cgFeat" cx="38%" cy="30%">
+                <stop offset="0" stop-color="#E5B584"/>
+                <stop offset="0.5" stop-color="#C68A54"/>
+                <stop offset="1" stop-color="#8E5A30"/>
+              </radialGradient>
+            </defs>
+            <path d="M100 22 C 148 22, 180 52, 182 95 C 184 135, 156 172, 114 182 C 74 191, 34 178, 22 140 C 10 102, 22 56, 58 32 C 72 24, 86 22, 100 22 Z" fill="url(#cgFeat)"/>
+            <g fill="#2A1608">
+              <ellipse cx="72" cy="68" rx="9" ry="8"/>
+              <ellipse cx="122" cy="58" rx="11" ry="9"/>
+              <ellipse cx="148" cy="98" rx="8" ry="9"/>
+              <ellipse cx="92" cy="108" rx="10" ry="8"/>
+              <ellipse cx="132" cy="134" rx="9" ry="8"/>
+              <ellipse cx="66" cy="138" rx="8" ry="9"/>
+              <ellipse cx="108" cy="152" rx="7" ry="7"/>
+              <ellipse cx="48" cy="102" rx="6" ry="7"/>
+              <ellipse cx="108" cy="34" rx="6" ry="5"/>
+              <ellipse cx="138" cy="34" rx="5" ry="5"/>
+            </g>
+            <g fill="#3D2010" opacity="0.4">
+              <circle cx="60" cy="90" r="2"/>
+              <circle cx="140" cy="80" r="2"/>
+              <circle cx="100" cy="128" r="2"/>
+              <circle cx="80" cy="155" r="2"/>
+            </g>
+          </svg>
+        </div>
+        <div class="featured-copy">
+          <span class="featured-badge"><span class="pulse"></span>First Planned Product</span>
+          <h2 class="display" style="margin-bottom: 20px;">Reimagined <em>Chocolate Chip Cookies</em></h2>
+          <p class="lede" style="margin-bottom: 24px;">A classic chocolate chip cookie reimagined with a healthier approach while preserving the delicious flavor and satisfying texture people expect from their favorite cookies.</p>
+          <p class="lede" style="margin-bottom: 32px;">This is the first product on the CRAVEUPON roadmap — the beginning of our reimagining journey.</p>
+          <a href="#/snacks" class="btn btn-primary">Discover the Product →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Collection -->
+  <div class="section">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Our product collection</span>
+        <h2 class="display">The road <em>ahead.</em></h2>
+        <p class="lede" style="margin: 24px auto 0;">Four categories. One philosophy. Rethinking everyday treats — starting with cookies.</p>
+      </div>
+      <div class="product-grid">
+        <a href="#/snacks" class="product-card reveal">
+          <div class="product-art">
+            <svg viewBox="0 0 200 200">
+              <defs><radialGradient id="pc1" cx="38%" cy="30%"><stop offset="0" stop-color="#E5B584"/><stop offset="0.5" stop-color="#C68A54"/><stop offset="1" stop-color="#8E5A30"/></radialGradient></defs>
+              <path d="M100 22 C 148 22, 180 52, 182 95 C 184 135, 156 172, 114 182 C 74 191, 34 178, 22 140 C 10 102, 22 56, 58 32 C 72 24, 86 22, 100 22 Z" fill="url(#pc1)"/>
+              <g fill="#2A1608"><ellipse cx="72" cy="68" rx="9" ry="8"/><ellipse cx="122" cy="58" rx="11" ry="9"/><ellipse cx="148" cy="98" rx="8" ry="9"/><ellipse cx="92" cy="108" rx="10" ry="8"/><ellipse cx="132" cy="134" rx="9" ry="8"/><ellipse cx="66" cy="138" rx="8" ry="9"/><ellipse cx="108" cy="152" rx="7" ry="7"/></g>
+            </svg>
+          </div>
+          <span class="product-status status-live">First Planned Product</span>
+          <h3 class="product-title">Cookies</h3>
+          <p class="product-desc">A classic chocolate chip cookie, reimagined with a healthier approach — flavor and texture intact.</p>
+        </a>
+
+        <a href="#/snacks" class="product-card reveal">
+          <div class="product-art">
+            <svg viewBox="0 0 200 200">
+              <defs><linearGradient id="pc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B3A1E"/><stop offset="1" stop-color="#3A1A0C"/></linearGradient></defs>
+              <path d="M40 55 L160 55 Q170 55 170 65 L170 145 Q170 155 160 155 L40 155 Q30 155 30 145 L30 65 Q30 55 40 55 Z" fill="url(#pc2)"/>
+              <path d="M40 55 L160 55 L155 80 L45 80 Z" fill="#7A3F22" opacity="0.7"/>
+              <g stroke="#2A1206" stroke-width="2" opacity="0.6" fill="none"><path d="M60 95 L70 125"/><path d="M100 88 L110 130"/><path d="M140 98 L130 140"/></g>
+              <g fill="#2A1608"><circle cx="75" cy="105" r="4"/><circle cx="125" cy="120" r="5"/><circle cx="95" cy="135" r="4"/></g>
+            </svg>
+          </div>
+          <span class="product-status status-soon">Coming Soon</span>
+          <h3 class="product-title">Brownies</h3>
+          <p class="product-desc">Chocolate brownies made with a more thoughtful approach, keeping their rich, indulgent character.</p>
+        </a>
+
+        <a href="#/snacks" class="product-card reveal">
+          <div class="product-art">
+            <svg viewBox="0 0 200 200">
+              <defs><radialGradient id="pc3" cx="40%" cy="35%"><stop offset="0" stop-color="#FFD6E0"/><stop offset="0.5" stop-color="#F2803C"/><stop offset="1" stop-color="#C75A1E"/></radialGradient></defs>
+              <path d="M32 100 L18 72 L24 100 L18 128 Z" fill="#C75A1E"/>
+              <path d="M168 100 L182 72 L176 100 L182 128 Z" fill="#C75A1E"/>
+              <circle cx="100" cy="100" r="64" fill="url(#pc3)"/>
+              <path d="M100 100 m -28 0 a 28 28 0 1 1 56 0 a 28 28 0 1 1 -56 0" stroke="#FFF" stroke-width="5" fill="none" opacity="0.6"/>
+            </svg>
+          </div>
+          <span class="product-status status-soon">Coming Soon</span>
+          <h3 class="product-title">Candies</h3>
+          <p class="product-desc">Classic sweet and sour treats reimagined with better-for-you ingredients and a fresh approach.</p>
+        </a>
+
+        <a href="#/snacks" class="product-card reveal">
+          <div class="product-art">
+            <svg viewBox="0 0 200 200">
+              <path d="M52 45 L148 45 L158 165 L42 165 Z" fill="#4A7C59"/>
+              <path d="M52 45 L148 45 L152 62 L48 62 Z" fill="#6BA278"/>
+              <path d="M52 45 L62 35 L72 45 L82 35 L92 45 L102 35 L112 45 L122 35 L132 45 L142 35 L148 45" fill="none" stroke="#4A7C59" stroke-width="3"/>
+              <rect x="70" y="92" width="60" height="42" rx="8" fill="#FBF7EE" opacity="0.95"/>
+              <text x="100" y="119" text-anchor="middle" font-family="Fraunces, serif" font-size="13" font-weight="700" fill="#2B1810">SNACKS</text>
+            </svg>
+          </div>
+          <span class="product-status status-soon">Future Expansion</span>
+          <h3 class="product-title">Everyday Snacks</h3>
+          <p class="product-desc">Our long-term goal: explore more popular everyday snacks and develop thoughtful alternatives.</p>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Philosophy -->
+  <div class="section-tight">
+    <div class="philosophy reveal">
+      <div class="container">
+        <h2 class="display">Better choices should <em>taste just as good.</em></h2>
+        <p class="lede">We believe making healthier choices shouldn't mean giving up the foods you love. Through carefully selected ingredients, creative recipes, and ongoing product development, we're rethinking traditional snacks while keeping them delicious, approachable, and affordable.</p>
+        <div class="philosophy-quote">"Your favorite foods, made better. Because better choices should taste just as good."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Newsletter -->
+  <div class="section-tight">
+    <div class="container">
+      <div class="newsletter reveal">
+        <h2 class="display">Be the <em>first to know.</em></h2>
+        <p class="lede">Stay connected with CRAVEUPON and be among the first to hear about our products, updates, and upcoming launches.</p>
+        <form class="newsletter-form" id="newsletter-form" novalidate>
+          <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+          <button type="submit">Subscribe</button>
+        </form>
+        <div class="form-msg" id="newsletter-msg" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final CTA -->
+  <div class="final-cta">
+    <div class="container">
+      <h2 class="display reveal">Ready to rethink your <em>favorite snacks?</em></h2>
+      <div class="reveal">
+        <a href="#/contact" class="btn btn-primary">Get in Touch →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUR STORY ============ -->
+<section class="view" data-view="story">
+  <div class="story-hero">
+    <div class="container">
+      <span class="eyebrow">Our story</span>
+      <h1 class="display">A new chapter for <em>the snacks you grew up with.</em></h1>
+      <p class="lede">CRAVEUPON exists because the snacks we love should be able to grow with us — not the other way around.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="story-section">
+      <div class="story-visual reveal">
+        <svg viewBox="0 0 200 200">
+          <defs><radialGradient id="sv1" cx="38%" cy="30%"><stop offset="0" stop-color="#E5B584"/><stop offset="0.5" stop-color="#C68A54"/><stop offset="1" stop-color="#8E5A30"/></radialGradient></defs>
+          <path d="M100 22 C 148 22, 180 52, 182 95 C 184 135, 156 172, 114 182 C 74 191, 34 178, 22 140 C 10 102, 22 56, 58 32 C 72 24, 86 22, 100 22 Z" fill="url(#sv1)"/>
+          <g fill="#2A1608"><ellipse cx="72" cy="68" rx="9" ry="8"/><ellipse cx="122" cy="58" rx="11" ry="9"/><ellipse cx="148" cy="98" rx="8" ry="9"/><ellipse cx="92" cy="108" rx="10" ry="8"/><ellipse cx="132" cy="134" rx="9" ry="8"/></g>
+        </svg>
+      </div>
+      <div class="story-copy reveal">
+        <h2 class="display">Why CRAVEUPON <em>was created.</em></h2>
+        <p>We grew up with the snacks that defined our childhood — the cookies in the tin, the brownies at birthdays, the candy at the corner store. Those treats carry memories, and we think they deserve to stay part of our lives as we make more thoughtful choices about what we eat.</p>
+        <p>CRAVEUPON was created to bridge that gap — to reimagine familiar treats with carefully selected ingredients and creative recipes, without sacrificing the taste, texture, or experience people love.</p>
+      </div>
+    </div>
+
+    <div class="story-section reverse">
+      <div class="story-visual reveal">
+        <svg viewBox="0 0 200 200">
+          <defs><linearGradient id="sv2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B3A1E"/><stop offset="1" stop-color="#3A1A0C"/></linearGradient></defs>
+          <path d="M40 55 L160 55 Q170 55 170 65 L170 145 Q170 155 160 155 L40 155 Q30 155 30 145 L30 65 Q30 55 40 55 Z" fill="url(#sv2)"/>
+          <path d="M40 55 L160 55 L155 80 L45 80 Z" fill="#7A3F22" opacity="0.7"/>
+        </svg>
+      </div>
+      <div class="story-copy reveal">
+        <h2 class="display">The problem we <em>want to rethink.</em></h2>
+        <p>Better-for-you snacks have come a long way — but too often, they still ask you to give something up. The flavor. The texture. The nostalgic feeling of biting into a cookie that tastes like the one you remember.</p>
+        <p>We want to close that gap. To make snacks that feel like a treat in every way, with ingredients you can feel good about.</p>
+      </div>
+    </div>
+
+    <div class="story-section">
+      <div class="story-visual reveal">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="60" fill="#4A7C59" opacity="0.15"/>
+          <circle cx="100" cy="100" r="60" stroke="#4A7C59" stroke-width="3" fill="none"/>
+          <path d="M75 100 L92 118 L130 78" stroke="#4A7C59" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="story-copy reveal">
+        <h2 class="display">Our mission and <em>vision.</em></h2>
+        <p><strong>Mission:</strong> To make healthy snacking more fun and interesting by reimagining familiar treats with thoughtfully selected ingredients and creative recipes, without sacrificing the taste, texture, and experience people love.</p>
+        <p><strong>Vision:</strong> To become a recognizable snack brand that transforms everyday favorites into better-for-you alternatives — starting with cookies and eventually expanding into brownies, candies, and other popular snacks.</p>
+      </div>
+    </div>
+
+    <div class="story-section reverse">
+      <div class="story-visual reveal">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="60" fill="#E87A3A" opacity="0.15"/>
+          <path d="M60 100 Q80 70 100 100 T140 100" stroke="#E87A3A" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M60 120 Q80 90 100 120 T140 120" stroke="#C68A54" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="story-copy reveal">
+        <h2 class="display">Our commitment to <em>flavor and texture.</em></h2>
+        <p>We believe "better-for-you" should never mean "worse-tasting." Every product in development is measured against a simple bar: does it deliver the same satisfying crunch, chew, or melt that made the original special? If the answer is no, we go back to the drawing board.</p>
+        <p>That's why our recipes are developed with texture as a first-class ingredient — not an afterthought.</p>
+      </div>
+    </div>
+
+    <div class="story-section">
+      <div class="story-visual reveal">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="60" fill="#E5B34C" opacity="0.15"/>
+          <path d="M100 60 L110 90 L140 95 L115 118 L122 148 L100 132 L78 148 L85 118 L60 95 L90 90 Z" fill="#E5B34C" stroke="#C68A54" stroke-width="3"/>
+        </svg>
+      </div>
+      <div class="story-copy reveal">
+        <h2 class="display">Our plans for <em>the future.</em></h2>
+        <p>Cookies are just the beginning. From there, we plan to expand into brownies, candies, and other popular everyday snacks — thoughtfully reimagined, one favorite at a time.</p>
+        <p>We're a young brand, and we're building carefully. Every product we launch will meet the same standard: delicious, approachable, and worth coming back to.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-tight">
+    <div class="container" style="text-align: center;">
+      <h2 class="display reveal" style="margin-bottom: 32px;">Follow our journey.</h2>
+      <div class="reveal">
+        <a href="#/snacks" class="btn btn-primary">See What We're Building →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUR SNACKS ============ -->
+<section class="view" data-view="snacks">
+  <div class="snacks-hero">
+    <div class="container">
+      <span class="eyebrow">Our snacks</span>
+      <h1 class="display">Familiar treats, <em>reimagined.</em></h1>
+      <p class="lede">Each product reflects our commitment to flavor, texture, and thoughtful ingredients. Products are added as they move through development.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="snack-row">
+      <div class="snack-visual reveal">
+        <svg viewBox="0 0 200 200">
+          <defs><radialGradient id="sn1" cx="38%" cy="30%"><stop offset="0" stop-color="#E5B584"/><stop offset="0.5" stop-color="#C68A54"/><stop offset="1" stop-color="#8E5A30"/></radialGradient></defs>
+          <path d="M100 22 C 148 22, 180 52, 182 95 C 184 135, 156 172, 114 182 C 74 191, 34 178, 22 140 C 10 102, 22 56, 58 32 C 72 24, 86 22, 100 22 Z" fill="url(#sn1)"/>
+          <g fill="#2A1608"><ellipse cx="72" cy="68" rx="9" ry="8"/><ellipse cx="122" cy="58" rx="11" ry="9"/><ellipse cx="148" cy="98" rx="8" ry="9"/><ellipse cx="92" cy="108" rx="10" ry="8"/><ellipse cx="132" cy="134" rx="9" ry="8"/><ellipse cx="66" cy="138" rx="8" ry="9"/><ellipse cx="108" cy="152" rx="7" ry="7"/><ellipse cx="48" cy="102" rx="6" ry="7"/></g>
+        </svg>
+      </div>
+      <div class="snack-copy reveal">
+        <span class="product-status status-live">First Planned Product</span>
+        <h2 class="display">Reimagined <em>Chocolate Chip Cookies</em></h2>
+        <p>A classic chocolate chip cookie reimagined with a healthier approach while preserving the delicious flavor and satisfying texture people expect from their favorite cookies.</p>
+        <p>This is our first product — the beginning of our reimagining journey. No nutritional facts, launch dates, or availability have been finalized yet.</p>
+      </div>
+    </div>
+
+    <div class="snack-row reverse">
+      <div class="snack-visual reveal">
+        <svg viewBox="0 0 200 200">
+          <defs><linearGradient id="sn2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B3A1E"/><stop offset="1" stop-color="#3A1A0C"/></linearGradient></defs>
+          <path d="M40 55 L160 55 Q170 55 170 65 L170 145 Q170 155 160 155 L40 155 Q30 155 30 145 L30 65 Q30 55 40 55 Z" fill="url(#sn2)"/>
+          <path d="M40 55 L160 55 L155 80 L45 80 Z" fill="#7A3F22" opacity="0.7"/>
+          <g stroke="#2A1206" stroke-width="2" opacity="0.6" fill="none"><path d="M60 95 L70 125"/><path d="M100 88 L110 130"/><path d="M140 98 L130 140"/></g>
+          <g fill="#2A1608"><circle cx="75" cy="105" r="4"/><circle cx="125" cy="120" r="5"/><circle cx="95" cy="135" r="4"/></g>
+        </svg>
+      </div>
+      <div class="snack-copy reveal">
+        <span class="product-status status-soon">Coming Soon</span>
+        <h2 class="display">Reimagined <em>Brownies</em></h2>
+        <p>Chocolate brownies made with a more thoughtful approach while maintaining their rich, indulgent character.</p>
+        <p>In development — no launch timeline, ingredients, or nutrition details are finalized yet.</p>
+      </div>
+    </div>
+
+    <div class="snack-row">
+      <div class="snack-visual reveal">
+        <svg viewBox="0 0 200 200">
+          <defs><radialGradient id="sn3" cx="40%" cy="35%"><stop offset="0" stop-color="#FFD6E0"/><stop offset="0.5" stop-color="#F2803C"/><stop offset="1" stop-color="#C75A1E"/></radialGradient></defs>
+          <path d="M32 100 L18 72 L24 100 L18 128 Z" fill="#C75A1E"/>
+          <path d="M168 100 L182 72 L176 100 L182 128 Z" fill="#C75A1E"/>
+          <circle cx="100" cy="100" r="64" fill="url(#sn3)"/>
+          <path d="M100 100 m -28 0 a 28 28 0 1 1 56 0 a 28 28 0 1 1 -56 0" stroke="#FFF" stroke-width="5" fill="none" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="snack-copy reveal">
+        <span class="product-status status-soon">Coming Soon</span>
+        <h2 class="display">Reimagined <em>Candies</em></h2>
+        <p>Classic sweet and sour treats reimagined with better-for-you ingredients and a fresh approach.</p>
+        <p>In development — nothing has been finalized yet.</p>
+      </div>
+    </div>
+
+    <div class="snack-row reverse">
+      <div class="snack-visual reveal">
+        <svg viewBox="0 0 200 200">
+          <path d="M52 45 L148 45 L158 165 L42 165 Z" fill="#4A7C59"/>
+          <path d="M52 45 L148 45 L152 62 L48 62 Z" fill="#6BA278"/>
+          <path d="M52 45 L62 35 L72 45 L82 35 L92 45 L102 35 L112 45 L122 35 L132 45 L142 35 L148 45" fill="none" stroke="#4A7C59" stroke-width="3"/>
+          <rect x="70" y="92" width="60" height="42" rx="8" fill="#FBF7EE" opacity="0.95"/>
+          <text x="100" y="119" text-anchor="middle" font-family="Fraunces, serif" font-size="13" font-weight="700" fill="#2B1810">SNACKS</text>
+        </svg>
+      </div>
+      <div class="snack-copy reveal">
+        <span class="product-status status-soon">Future Expansion</span>
+        <h2 class="display">Everyday <em>Snacks</em></h2>
+        <p>Our long-term goal is to explore more popular everyday snacks and develop thoughtful alternatives.</p>
+        <p>A vision for later stages of the CRAVEUPON roadmap.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-tight">
+    <div class="container" style="text-align: center;">
+      <p class="lede reveal" style="margin: 0 auto 32px; font-style: italic;">Product details, ingredients, nutrition information, and availability will be published when finalized.</p>
+      <div class="reveal">
+        <a href="#/contact" class="btn btn-primary">Stay in the Loop →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUR MISSION ============ -->
+<section class="view" data-view="mission">
+  <div class="mission-hero">
+    <div class="container">
+      <span class="eyebrow">Our mission</span>
+      <h1 class="display">We believe making healthier choices shouldn't mean <em>giving up the foods you love.</em></h1>
+      <p class="lede">CRAVEUPON aims to rethink traditional snacks through carefully selected ingredients and creative recipes — keeping the taste, texture, and nostalgic feeling intact.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="mission-pillars">
+      <div class="pillar reveal">
+        <div class="pillar-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L15 8 L22 9 L17 14 L18 21 L12 18 L6 21 L7 14 L2 9 L9 8 Z"/></svg>
+        </div>
+        <h3 class="display">Carefully selected ingredients</h3>
+        <p>We choose ingredients thoughtfully — not by marketing trend, but by what actually makes a better snack.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 C 8 4, 16 4, 21 12 C 16 20, 8 20, 3 12 Z"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <h3 class="display">Creative recipes</h3>
+        <p>We approach familiar treats with fresh eyes — reworking classic recipes while respecting what made them special.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61 A5.5 5.5 0 0 0 12 5.5 A5.5 5.5 0 0 0 3.16 4.61 A5.5 5.5 0 0 0 3.16 12.79 L12 21.5 L20.84 12.79 A5.5 5.5 0 0 0 20.84 4.61 Z"/></svg>
+        </div>
+        <h3 class="display">Taste and texture first</h3>
+        <p>If it doesn't taste good and feel satisfying, it doesn't ship. Better-for-you should never mean worse-tasting.</p>
+      </div>
+    </div>
+
+    <div class="section-tight" style="max-width: 780px; margin: 0 auto; text-align: center;">
+      <h2 class="display reveal" style="margin-bottom: 32px;">What we <em>won't</em> do.</h2>
+      <p class="lede reveal" style="margin-bottom: 24px;">We won't claim ingredients, certifications, or health benefits that aren't finalized. We won't publish nutrition information before it's verified. And we won't put a product in front of you until it meets our standard.</p>
+      <p class="lede reveal" style="font-style: italic; color: var(--caramel-2);">"Better choices should taste just as good."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="view" data-view="contact">
+  <div class="contact-hero">
+    <div class="container">
+      <span class="eyebrow">Contact</span>
+      <h1 class="display">Say hello to <em>CRAVEUPON.</em></h1>
+      <p class="lede">Questions, partnerships, press, or just curious about what we're building? We'd love to hear from you.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h2 class="display">Let's talk.</h2>
+        <p>Use the form to reach the CRAVEUPON team. We read every message and aim to respond as quickly as we can.</p>
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <span class="label">General Inquiries</span>
+            <span class="value placeholder">email not yet published</span>
+          </div>
+          <div class="contact-info-item">
+            <span class="label">Press</span>
+            <span class="value placeholder">email not yet published</span>
+          </div>
+          <div class="contact-info-item">
+            <span class="label">Partnerships</span>
+            <span class="value placeholder">email not yet published</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contact-form" novalidate>
+        <div class="form-row">
+          <label for="cf-name">Name</label>
+          <input type="text" id="cf-name" name="name" required autocomplete="name" maxlength="100">
+          <div class="error-text" data-error-for="name"></div>
+        </div>
+        <div class="form-row">
+          <label for="cf-email">Email</label>
+          <input type="email" id="cf-email" name="email" required autocomplete="email" maxlength="200">
+          <div class="error-text" data-error-for="email"></div>
+        </div>
+        <div class="form-row">
+          <label for="cf-subject">Subject</label>
+          <input type="text" id="cf-subject" name="subject" required maxlength="200">
+          <div class="error-text" data-error-for="subject"></div>
+        </div>
+        <div class="form-row">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows="6" required maxlength="5000"></textarea>
+          <div class="error-text" data-error-for="message"></div>
+        </div>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <div class="form-msg" id="contact-msg" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRIVACY ============ -->
+<section class="view" data-view="privacy">
+  <div class="legal-page">
+    <div class="container" style="max-width: 820px;">
+      <h1 class="display">Privacy Policy</h1>
+      <div class="note">Template placeholder. Replace with your finalized legal copy before launch. This site currently collects only information you voluntarily submit via the contact and newsletter forms.</div>
+      <h2>Information we collect</h2>
+      <p>When you submit our contact form or newsletter form, we collect the information you provide (name, email, subject, message). This information is used solely to respond to your inquiry or to deliver the updates you signed up for.</p>
+      <h2>How we use it</h2>
+      <p>Submitted information is processed by our form provider (Formspree) and delivered to the CRAVEUPON team. We do not sell, rent, or share your information with third parties for marketing purposes.</p>
+      <h2>Analytics</h2>
+      <p>No analytics scripts are currently active. When analytics are added, this policy will be updated and consent will be requested where required.</p>
+      <h2>Your rights</h2>
+      <p>You may request access to, correction of, or deletion of any personal information you have submitted by contacting us through the contact form.</p>
+      <h2>Contact</h2>
+      <p>Questions about this policy? Use the <a href="#/contact" style="color: var(--caramel-2); text-decoration: underline;">contact form</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TERMS ============ -->
+<section class="view" data-view="terms">
+  <div class="legal-page">
+    <div class="container" style="max-width: 820px;">
+      <h1 class="display">Terms &amp; Conditions</h1>
+      <div class="note">Template placeholder. Replace with your finalized legal copy before launch. Products described on this site are in development unless explicitly marked otherwise.</div>
+      <h2>Website use</h2>
+      <p>This website is provided for informational purposes about CRAVEUPON and its planned products. By using the site, you agree to these terms.</p>
+      <h2>Products &amp; availability</h2>
+      <p>Products listed as "Coming Soon" or "Future Expansion" are in development and may change or not be released. Nothing on this site constitutes a binding offer to sell.</p>
+      <h2>No health claims</h2>
+      <p>Nothing on this site constitutes medical or nutritional advice. Product ingredients, nutrition facts, and certifications will be published only when finalized.</p>
+      <h2>Intellectual property</h2>
+      <p>The CRAVEUPON name, logo, and site design are the property of CRAVEUPON. You may not reproduce them without permission.</p>
+      <h2>Changes</h2>
+      <p>We may update these terms at any time. Continued use of the site after changes constitutes acceptance.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <svg viewBox="0 0 100 100" width="28" height="28">
+            <circle cx="50" cy="50" r="42" fill="#C68A54"/>
+            <circle cx="35" cy="35" r="6" fill="#2A1608"/>
+            <circle cx="65" cy="40" r="7" fill="#2A1608"/>
+            <circle cx="50" cy="65" r="6" fill="#2A1608"/>
+            <circle cx="30" cy="65" r="5" fill="#2A1608"/>
+            <circle cx="70" cy="65" r="5" fill="#2A1608"/>
+          </svg>
+          CRAVEUPON
+        </div>
+        <p>Your favorites, reimagined. Better-for-you versions of the snacks you already love.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#/">Home</a></li>
+          <li><a href="#/story">Our Story</a></li>
+          <li><a href="#/snacks">Our Snacks</a></li>
+          <li><a href="#/mission">Our Mission</a></li>
+          <li><a href="#/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#/contact">Contact Form</a></li>
+          <li><a href="#/" class="footer-newsletter-link">Newsletter</a></li>
+          <li><span style="color: rgba(251,247,238,0.4); font-size: 0.9rem;">Social links<br>to be added</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#/privacy">Privacy Policy</a></li>
+          <li><a href="#/terms">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© <span id="footer-year"></span> CRAVEUPON. All rights reserved.</div>
+      <div class="footer-bottom-links">
+        <a href="#/privacy">Privacy</a>
+        <a href="#/terms">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+/* =========================================================
+   CONFIGURATION
+   Replace these with real endpoints before going live.
+   Create free forms at https://formspree.io/ (or Netlify Forms,
+   Getform, Basin, etc.) and paste the endpoint URLs below.
+   ========================================================= */
+const CONTACT_ENDPOINT    = "https://formspree.io/f/YOUR_CONTACT_FORM_ID";
+const NEWSLETTER_ENDPOINT = "https://formspree.io/f/YOUR_NEWSLETTER_FORM_ID";
+
+/* ---------------------------------------------------------
+   Router
+   --------------------------------------------------------- */
+const views = document.querySelectorAll('.view');
+const navLinks = document.querySelectorAll('.nav-link');
+const navLinksContainer = document.getElementById('nav-links');
+
+function navigate() {
+  const hash = location.hash || '#/';
+  const route = hash.replace(/^#\/?/, '').split('/')[0] || 'home';
+  views.forEach(v => v.classList.toggle('active', v.dataset.view === route));
+  navLinks.forEach(l => {
+    const target = l.getAttribute('href').replace(/^#\/?/, '').split('/')[0] || 'home';
+    l.classList.toggle('active', target === route);
+  });
+  navLinksContainer.classList.remove('open');
+  const toggle = document.getElementById('menu-toggle');
+  if (toggle) toggle.setAttribute('aria-expanded', 'false');
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  // Re-observe reveals in the new view
+  requestAnimationFrame(observeReveals);
+}
+
+window.addEventListener('hashchange', navigate);
+
+/* Mobile menu */
+document.getElementById('menu-toggle').addEventListener('click', () => {
+  const open = navLinksContainer.classList.toggle('open');
+  document.getElementById('menu-toggle').setAttribute('aria-expanded', String(open));
+});
+
+/* Footer year */
+document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+/* Newsletter link in footer scrolls to newsletter on home */
+document.querySelectorAll('.footer-newsletter-link').forEach(a => {
+  a.addEventListener('click', (e) => {
+    if (location.hash !== '#/' && location.hash !== '') {
+      location.hash = '#/';
+      setTimeout(() => {
+        document.querySelector('.newsletter')?.scrollIntoView({ behavior: 'smooth' });
+      }, 200);
+      e.preventDefault();
+    }
+  });
+});
+
+/* ---------------------------------------------------------
+   3D Mode toggle
+   --------------------------------------------------------- */
+const toggle3D = document.getElementById('toggle-3d');
+const toggle3DLabel = document.getElementById('toggle-3d-label');
+let mode3D = false;
+toggle3D.addEventListener('click', () => {
+  mode3D = !mode3D;
+  document.body.classList.toggle('mode-3d', mode3D);
+  toggle3D.setAttribute('aria-pressed', String(mode3D));
+  toggle3DLabel.textContent = mode3D ? 'EXIT 3D' : '3D MODE';
+  if (window.__craveuponCookieScene) {
+    window.__craveuponCookieScene.setMode3D(mode3D);
+  }
+});
+
+/* ---------------------------------------------------------
+   Reveal-on-scroll
+   --------------------------------------------------------- */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+function observeReveals() {
+  document.querySelectorAll('.view.active .reveal:not(.visible)').forEach(el => {
+    revealObserver.observe(el);
+  });
+}
+
+/* ---------------------------------------------------------
+   Forms
+   --------------------------------------------------------- */
+function validateEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+/* Newsletter */
+const newsletterForm = document.getElementById('newsletter-form');
+const newsletterMsg = document.getElementById('newsletter-msg');
+newsletterForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = new FormData(newsletterForm);
+  const email = (data.get('email') || '').toString().trim();
+  const honeypot = (data.get('_gotcha') || '').toString();
+
+  if (honeypot) return; // silently drop bots
+
+  if (!validateEmail(email)) {
+    newsletterMsg.textContent = 'Please enter a valid email address.';
+    newsletterMsg.className = 'form-msg error';
+    return;
+  }
+
+  if (NEWSLETTER_ENDPOINT.includes('YOUR_NEWSLETTER_FORM_ID')) {
+    newsletterMsg.textContent = 'Newsletter endpoint not configured yet. Please set NEWSLETTER_ENDPOINT in the code. (See setup instructions.)';
+    newsletterMsg.className = 'form-msg error';
+    return;
+  }
+
+  const submitBtn = newsletterForm.querySelector('button');
+  submitBtn.disabled = true;
+  newsletterMsg.textContent = 'Submitting…';
+  newsletterMsg.className = 'form-msg';
+
+  try {
+    const res = await fetch(NEWSLETTER_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ email })
+    });
+    if (!res.ok) throw new Error('Request failed');
+    newsletterMsg.textContent = "You're on the list. Thanks for joining CRAVEUPON.";
+    newsletterMsg.className = 'form-msg success';
+    newsletterForm.reset();
+  } catch (err) {
+    newsletterMsg.textContent = 'Something went wrong. Please try again later.';
+    newsletterMsg.className = 'form-msg error';
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
+
+/* Contact */
+const contactForm = document.getElementById('contact-form');
+const contactMsg = document.getElementById('contact-msg');
+const errorSlots = (name) => document.querySelector(`[data-error-for="${name}"]`);
+const errorInputs = (name) => contactForm.querySelector(`[name="${name}"]`);
+
+contactForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = new FormData(contactForm);
+  const name = (data.get('name') || '').toString().trim();
+  const email = (data.get('email') || '').toString().trim();
+  const subject = (data.get('subject') || '').toString().trim();
+  const message = (data.get('message') || '').toString().trim();
+  const honeypot = (data.get('_gotcha') || '').toString();
+
+  if (honeypot) return; // silently drop bots
+
+  let hasError = false;
+  const setError = (field, text) => {
+    const slot = errorSlots(field);
+    const input = errorInputs(field);
+    if (slot) slot.textContent = text;
+    if (input) input.classList.toggle('invalid', !!text);
+    if (text) hasError = true;
+  };
+
+  setError('name', name.length < 2 ? 'Please enter your name.' : '');
+  setError('email', !validateEmail(email) ? 'Please enter a valid email address.' : '');
+  setError('subject', subject.length < 2 ? 'Please add a short subject.' : '');
+  setError('message', message.length < 10 ? 'Please write a message (10+ characters).' : '');
+
+  contactMsg.textContent = '';
+  contactMsg.className = 'form-msg';
+
+  if (hasError) return;
+
+  if (CONTACT_ENDPOINT.includes('YOUR_CONTACT_FORM_ID')) {
+    contactMsg.textContent = 'Contact endpoint not configured yet. Please set CONTACT_ENDPOINT in the code. (See setup instructions.)';
+    contactMsg.className = 'form-msg error';
+    return;
+  }
+
+  const submitBtn = contactForm.querySelector('button[type="submit"]');
+  submitBtn.disabled = true;
+  contactMsg.textContent = 'Sending…';
+  contactMsg.className = 'form-msg';
+
+  try {
+    const res = await fetch(CONTACT_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ name, email, subject, message })
+    });
+    if (!res.ok) throw new Error('Request failed');
+    contactMsg.textContent = 'Message sent — thank you! We\u2019ll be in touch.';
+    contactMsg.className = 'form-msg success';
+    contactForm.reset();
+  } catch (err) {
+    contactMsg.textContent = 'Something went wrong sending your message. Please try again, or email us directly.';
+    contactMsg.className = 'form-msg error';
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
+
+/* ---------------------------------------------------------
+   3D COOKIE — Three.js
+   Procedurally-generated cookie with crinkle edge, canvas-
+   baked texture, chocolate chips, floating chips, mouse parallax,
+   and a "3D mode" that intensifies everything.
+   --------------------------------------------------------- */
+import * as THREE from 'three';
+
+const stage = document.getElementById('hero-stage');
+const canvasHost = document.getElementById('cookie-canvas');
+
+function initCookieScene() {
+  if (!canvasHost) return;
+
+  const scene = new THREE.Scene();
+
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+  camera.position.set(0, 1.6, 5.2);
+  camera.lookAt(0, 0, 0);
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  } catch (e) {
+    stage.classList.add('no-webgl');
+    return;
+  }
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(canvasHost.clientWidth || 500, canvasHost.clientHeight || 500);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  canvasHost.appendChild(renderer.domElement);
+
+  /* Lights */
+  const hemi = new THREE.HemisphereLight(0xfff0dd, 0x3a2418, 0.7);
+  scene.add(hemi);
+
+  const key = new THREE.DirectionalLight(0xffd9a8, 2.4);
+  key.position.set(3.5, 5, 4);
+  scene.add(key);
+
+  const rim = new THREE.DirectionalLight(0xffb27a, 1.4);
+  rim.position.set(-4, 2.5, -3);
+  scene.add(rim);
+
+  const fill = new THREE.PointLight(0xffc98a, 22, 14, 2);
+  fill.position.set(-2.5, -1.2, 3.5);
+  scene.add(fill);
+
+  /* Procedural canvas texture for the cookie */
+  function makeCookieTexture() {
+    const c = document.createElement('canvas');
+    c.width = 1024; c.height = 1024;
+    const ctx = c.getContext('2d');
+
+    const g = ctx.createRadialGradient(512, 460, 80, 512, 512, 620);
+    g.addColorStop(0, '#d9a566');
+    g.addColorStop(0.45, '#bd8043');
+    g.addColorStop(0.85, '#8a5428');
+    g.addColorStop(1, '#6b3d1b');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 1024, 1024);
+
+    // Dark pits / craters
+    for (let i = 0; i < 520; i++) {
+      const x = Math.random() * 1024;
+      const y = Math.random() * 1024;
+      const r = Math.random() * 14 + 3;
+      const darkness = `rgba(${45 + Math.random() * 40},${22 + Math.random() * 18},${10 + Math.random() * 12},${0.35 + Math.random() * 0.35})`;
+      const grd = ctx.createRadialGradient(x, y, 0, x, y, r);
+      grd.addColorStop(0, darkness);
+      grd.addColorStop(1, 'rgba(60,30,10,0)');
+      ctx.fillStyle = grd;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Lighter highlights
+    for (let i = 0; i < 900; i++) {
+      const x = Math.random() * 1024;
+      const y = Math.random() * 1024;
+      const r = Math.random() * 6 + 1;
+      ctx.fillStyle = `rgba(${215 + Math.random() * 35},${160 + Math.random() * 45},${95 + Math.random() * 40},${0.12 + Math.random() * 0.25})`;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Cracks
+    for (let i = 0; i < 34; i++) {
+      ctx.strokeStyle = `rgba(40,20,8,${0.35 + Math.random() * 0.3})`;
+      ctx.lineWidth = Math.random() * 2 + 0.4;
+      ctx.beginPath();
+      let cx = Math.random() * 1024;
+      let cy = Math.random() * 1024;
+      ctx.moveTo(cx, cy);
+      const steps = 4 + Math.floor(Math.random() * 4);
+      for (let j = 0; j < steps; j++) {
+        cx += (Math.random() - 0.5) * 90;
+        cy += (Math.random() - 0.5) * 90;
+        ctx.lineTo(cx, cy);
+      }
+      ctx.stroke();
+    }
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 8;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  /* Cookie body — displaced cylinder */
+  const cookieGeo = new THREE.CylinderGeometry(1.5, 1.5, 0.44, 128, 16);
+  const pos = cookieGeo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    const r = Math.sqrt(x * x + z * z);
+    const angle = Math.atan2(z, x);
+    // crinkly edge
+    if (r > 1.38) {
+      const crinkle =
+        Math.sin(angle * 9.0) * 0.045 +
+        Math.sin(angle * 17.0 + 1.2) * 0.028 +
+        Math.sin(angle * 31.0 + 2.4) * 0.015;
+      x = Math.cos(angle) * (r + crinkle);
+      z = Math.sin(angle) * (r + crinkle);
+    }
+    // bumpy top & bottom
+    if (Math.abs(y) > 0.15) {
+      const bump =
+        Math.sin(angle * 7 + r * 4) * 0.028 +
+        Math.sin(angle * 13 + r * 7) * 0.018;
+      y = y + bump * (r < 1.4 ? 1 : 0.25);
+    }
+    pos.setXYZ(i, x, y, z);
+  }
+  cookieGeo.computeVertexNormals();
+
+  const cookieMat = new THREE.MeshStandardMaterial({
+    map: makeCookieTexture(),
+    roughness: 0.92,
+    metalness: 0.02,
+    color: 0xffffff,
+  });
+
+  const cookieGroup = new THREE.Group();
+  scene.add(cookieGroup);
+
+  const cookieMesh = new THREE.Mesh(cookieGeo, cookieMat);
+  cookieGroup.add(cookieMesh);
+
+  /* Chocolate chips on top */
+  const chipGeo = new THREE.IcosahedronGeometry(0.1, 1);
+  const chipMat = new THREE.MeshStandardMaterial({
+    color: 0x2a1608,
+    roughness: 0.55,
+    metalness: 0.15,
+    emissive: 0x1a0f04,
+    emissiveIntensity: 0.08,
+  });
+
+  const chipCount = 22;
+  for (let i = 0; i < chipCount; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const dist = Math.sqrt(Math.random()) * 1.22;
+    const cx = Math.cos(angle) * dist;
+    const cz = Math.sin(angle) * dist;
+    // approximate top y with the same bump formula
+    const bump =
+      Math.sin(angle * 7 + dist * 4) * 0.028 +
+      Math.sin(angle * 13 + dist * 7) * 0.018;
+    const cy = 0.22 + bump;
+    const chip = new THREE.Mesh(chipGeo, chipMat);
+    chip.position.set(cx, cy, cz);
+    chip.scale.set(
+      0.75 + Math.random() * 0.5,
+      0.55 + Math.random() * 0.35,
+      0.75 + Math.random() * 0.5
+    );
+    chip.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+    cookieGroup.add(chip);
+  }
+
+  /* Floating chips around the cookie */
+  const floatingChips = new THREE.Group();
+  scene.add(floatingChips);
+
+  function spawnFloatingChips(count) {
+    // Clear existing
+    while (floatingChips.children.length) floatingChips.remove(floatingChips.children[0]);
+    for (let i = 0; i < count; i++) {
+      const chip = new THREE.Mesh(chipGeo, chipMat);
+      const theta = Math.random() * Math.PI * 2;
+      const phi = (Math.random() - 0.5) * Math.PI * 0.9;
+      const radius = 2.1 + Math.random() * 0.9;
+      chip.position.set(
+        Math.cos(theta) * Math.cos(phi) * radius,
+        Math.sin(phi) * radius * 0.7,
+        Math.sin(theta) * Math.cos(phi) * radius
+      );
+      chip.userData = {
+        basePos: chip.position.clone(),
+        speed: 0.25 + Math.random() * 0.35,
+        phase: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.03,
+        scale: 0.6 + Math.random() * 0.7,
+      };
+      chip.scale.setScalar(chip.userData.scale);
+      chip.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+      floatingChips.add(chip);
+    }
+  }
+  spawnFloatingChips(12);
+
+  /* Mouse tracking */
+  let mouseNormX = 0, mouseNormY = 0;
+  let targetRotX = 0, targetRotY = 0;
+  let currentRotX = 0, currentRotY = 0;
+
+  window.addEventListener('pointermove', (e) => {
+    if (!stage.offsetParent) return;
+    const rect = stage.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    mouseNormX = Math.max(-1, Math.min(1, (e.clientX - cx) / (rect.width / 2)));
+    mouseNormY = Math.max(-1, Math.min(1, (e.clientY - cy) / (rect.height / 2)));
+  }, { passive: true });
+
+  /* 3D mode intensification */
+  let mode3DActive = false;
+  function setMode3D(on) {
+    mode3DActive = on;
+    spawnFloatingChips(on ? 24 : 12);
+  }
+
+  /* Resize */
+  function resize() {
+    const w = canvasHost.clientWidth;
+    const h = canvasHost.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  const ro = new ResizeObserver(resize);
+  ro.observe(canvasHost);
+  resize();
+
+  /* Animation loop */
+  const clock = new THREE.Clock();
+  let rafId = null;
+
+  function tick() {
+    rafId = requestAnimationFrame(tick);
+    // skip when not on home view (perf)
+    if (!document.body.contains(stage) || !stage.offsetParent) return;
+
+    const t = clock.getElapsedTime();
+
+    // Mouse smoothing
+    const parallaxStrength = mode3DActive ? 1.4 : 1.0;
+    targetRotY = mouseNormX * 0.6 * parallaxStrength;
+    targetRotX = mouseNormY * 0.35 * parallaxStrength;
+    currentRotY += (targetRotY - currentRotY) * 0.06;
+    currentRotX += (targetRotX - currentRotX) * 0.06;
+
+    const autoSpin = mode3DActive ? t * 0.28 : t * 0.14;
+    cookieGroup.rotation.y = currentRotY + autoSpin;
+    cookieGroup.rotation.x = currentRotX + Math.sin(t * 0.5) * 0.06;
+    cookieGroup.position.y = Math.sin(t * 0.8) * 0.08;
+
+    // Floating chips
+    floatingChips.children.forEach((chip) => {
+      const d = chip.userData;
+      chip.position.y = d.basePos.y + Math.sin(t * d.speed + d.phase) * (mode3DActive ? 0.22 : 0.15);
+      chip.rotation.x += d.rotSpeed;
+      chip.rotation.y += d.rotSpeed * 0.8;
+    });
+    floatingChips.rotation.y = t * (mode3DActive ? 0.16 : 0.09);
+    floatingChips.rotation.x = Math.sin(t * 0.3) * 0.15;
+
+    renderer.render(scene, camera);
+  }
+  tick();
+
+  window.__craveuponCookieScene = { setMode3D };
+}
+
+initCookieScene();
+
+/* ---------------------------------------------------------
+   Boot
+   --------------------------------------------------------- */
+navigate();
+</script>
+</body>
+</html>
