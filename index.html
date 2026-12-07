@@ -99,6 +99,7 @@ body.mode-dark .cart-panel{background:#221812;color:#F5EDDD}
 body.mode-dark .cart-close{background:#14100c;color:#F5EDDD}
 body.mode-dark .cart-item-art{background:#14100c}
 body.mode-dark .qty-btn{background:#14100c;color:#F5EDDD}
+body.mode-dark .cart-line > span:last-child{color:#F5EDDD}
 body.mode-dark .checkout-form,body.mode-dark .checkout-summary{background:#221812;border-color:rgba(255,255,255,0.08)}
 body.mode-dark .ambient-chip{opacity:0.55}
 body.mode-dark .home-below-cinematic{background:#14100c;color:#F5EDDD}
@@ -123,7 +124,7 @@ body.cinematic-active .icon-btn:hover,body.cinematic-active .menu-btn:hover,body
 
 .cinematic-scroll-region{position:relative;height:400vh}
 
-#cinematic-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;outline:none;display:none;pointer-events:none}
+#cinematic-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;outline:none;display:none;pointer-events:none;transition:opacity 0.5s ease}
 body.cinematic-active #cinematic-canvas{display:block}
 
 .cinematic-overlay{position:fixed;inset:0;z-index:10;pointer-events:none;display:none}
@@ -156,7 +157,7 @@ body.cinematic-active .cinematic-overlay{display:block}
 
 .home-below-cinematic{position:relative;z-index:20;background:var(--cream);color:var(--choc)}
 
-/* Ambient hero for other pages */
+/* ===== AMBIENT HERO (Sub-tabs) ===== */
 .ambient-hero{position:relative;overflow:hidden;padding:160px 24px 100px;text-align:center}
 .ambient-hero>.container{position:relative;z-index:1}
 .ambient-chips{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -167,6 +168,20 @@ body.cinematic-active .cinematic-overlay{display:block}
 .ambient-chip.a4{width:40px;height:36px;top:65%;right:18%;animation-duration:13s;animation-delay:-8s}
 .ambient-chip.a5{width:28px;height:24px;top:50%;left:46%;animation-duration:18s;animation-delay:-2s}
 @keyframes floatChip{0%,100%{transform:translate(0,0) rotate(0deg) rotateX(0deg)}25%{transform:translate(20px,-30px) rotate(90deg) rotateX(20deg)}50%{transform:translate(-15px,-60px) rotate(180deg) rotateX(0deg)}75%{transform:translate(10px,-20px) rotate(270deg) rotateX(-20deg)}}
+
+/* Perfectly center subtab description text under every page hero heading */
+.ambient-hero .lede,
+.story-hero .lede,
+.snacks-hero .lede,
+.shop-hero .lede,
+.mission-hero .lede,
+.social-hero .lede,
+.contact-hero .lede,
+.settings-hero .lede,
+.checkout-hero .lede {
+  margin-left: auto;
+  margin-right: auto;
+}
 
 .char-reveal .cr-char{display:inline-block;opacity:0;transform:translateY(20px);filter:blur(8px);transition:opacity 0.7s cubic-bezier(0.25,1,0.5,1),transform 0.7s cubic-bezier(0.25,1,0.5,1),filter 0.7s cubic-bezier(0.25,1,0.5,1)}
 .char-reveal.visible .cr-char{opacity:1;transform:none;filter:none}
@@ -203,6 +218,7 @@ body.mode-dark .icon-btn .icon-sun{opacity:1;transform:rotate(0deg) scale(1)}
 body.mode-dark .cart-badge{border-color:#14100c}
 .cart-badge.bump{transform:scale(1.3)}
 
+/* ===== Cart drawer ===== */
 .cart-drawer{position:fixed;inset:0;z-index:300;pointer-events:none}
 .cart-drawer.open{pointer-events:auto}
 .cart-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.6);opacity:0;transition:opacity 0.3s}
@@ -230,16 +246,22 @@ body.mode-dark .cart-badge{border-color:#14100c}
 .qty-value{min-width:24px;text-align:center;font-weight:600;font-size:0.9rem}
 .cart-item-remove{font-size:0.75rem;color:#C43E2E;text-decoration:underline;align-self:flex-start;margin-top:6px;background:none;cursor:pointer;opacity:0.8}
 .cart-item-remove:hover{opacity:1}
-.cart-footer{padding:24px;border-top:1px solid var(--border);background:var(--cream-2)}
-.cart-total{display:flex;justify-content:space-between;font-size:1.15rem;font-weight:700;margin-bottom:16px}
-.cart-total-label{color:var(--muted);font-size:0.85rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px}
-.cart-total-value{font-family:var(--font-display);font-size:1.5rem;font-weight:600}
+
+/* Cart footer now inherits panel background so top and bottom match */
+.cart-footer{padding:24px;border-top:1px solid var(--border);background:transparent}
+.cart-breakdown{display:flex;flex-direction:column;gap:10px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--border)}
+.cart-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:0.9rem;color:var(--muted)}
+.cart-line > span:first-child{flex:1}
+.cart-line > span:last-child{font-weight:600;color:var(--choc);white-space:nowrap}
+.cart-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px;padding-top:12px;border-top:1px solid var(--border)}
+.cart-total > span:first-child{font-family:var(--font-body);font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted)}
+.cart-total > span:last-child{font-family:var(--font-display);font-size:1.5rem;font-weight:600;color:var(--choc);white-space:nowrap}
+body.mode-dark .cart-total > span:last-child{color:#F5EDDD}
 .cart-footer .btn{width:100%;justify-content:center}
-.cart-footer-note{font-size:0.75rem;color:var(--muted);margin-top:12px;text-align:center;line-height:1.5}
+.cart-footer-note{font-size:0.72rem;color:var(--muted);margin-top:14px;text-align:center;line-height:1.5}
 
 .shop-hero{padding:160px 0 60px;text-align:center}
 .shop-hero .display{max-width:900px;margin:0 auto 24px}
-.shop-hero .lede{margin:0 auto}
 .shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:40px 0 120px}
 @media (max-width:1024px){.shop-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.shop-grid{grid-template-columns:1fr}}
@@ -260,6 +282,7 @@ body.mode-dark .cart-badge{border-color:#14100c}
 .shop-card.coming-soon .shop-card-coming{display:block}
 .shop-card-coming a{color:var(--caramel-2);text-decoration:underline;font-style:normal;font-weight:600}
 
+/* ===== Checkout ===== */
 .checkout-hero{padding:160px 0 40px;text-align:center}
 .checkout-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;padding:40px 0 120px;align-items:start}
 @media (max-width:900px){.checkout-wrap{grid-template-columns:1fr;gap:32px}}
@@ -273,10 +296,15 @@ body.mode-dark .cart-badge{border-color:#14100c}
 .checkout-line-name{flex:1;color:var(--choc-2)}
 .checkout-line-qty{color:var(--muted);font-size:0.82rem}
 .checkout-line-price{font-weight:600;color:var(--caramel-2);white-space:nowrap}
-.checkout-subtotal{display:flex;justify-content:space-between;padding:16px 0;border-top:2px solid var(--border);margin-top:16px;font-size:0.95rem;color:var(--muted)}
-.checkout-total{display:flex;justify-content:space-between;font-size:1.4rem;font-weight:700;font-family:var(--font-display);padding-top:8px}
+.checkout-subtotal{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0 8px;border-top:2px solid var(--border);margin-top:16px;font-size:0.95rem;color:var(--muted)}
+.checkout-subtotal span:last-child{font-weight:600;color:var(--choc)}
+.checkout-tax{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;font-size:0.9rem;color:var(--muted)}
+.checkout-tax span:last-child{font-weight:600;color:var(--choc)}
+.checkout-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:1.4rem;font-weight:700;font-family:var(--font-display);padding-top:12px;border-top:1px solid var(--border);margin-top:8px}
 .checkout-note{font-size:0.78rem;color:var(--muted);margin-top:20px;line-height:1.6;padding:14px 16px;background:rgba(198,138,84,0.1);border-left:3px solid var(--caramel);border-radius:6px}
 .checkout-empty{text-align:center;padding:60px 20px;color:var(--muted)}
+body.mode-dark .checkout-subtotal span:last-child,
+body.mode-dark .checkout-tax span:last-child{color:#F5EDDD}
 @media (max-width:900px){.checkout-summary{position:static}}
 
 .fullscreen-menu{position:fixed;inset:0;z-index:200;background:var(--cream);display:flex;flex-direction:column;padding:100px 40px 40px;opacity:0;pointer-events:none;transform:translateY(-24px) rotateX(-4deg);transform-origin:center top;transition:opacity 0.4s ease,transform 0.5s cubic-bezier(0.2,0.8,0.2,1);perspective:1200px;overflow:hidden}
@@ -396,7 +424,6 @@ h3.display{font-size:clamp(1.5rem,2.5vw,2rem)}
 
 .story-hero{padding:160px 0 80px;text-align:center}
 .story-hero .display{max-width:900px;margin:0 auto 32px}
-.story-hero .lede{margin:0 auto}
 .story-section{padding:80px 0;display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:center}
 .story-section.reverse{grid-template-columns:1.2fr 1fr}
 .story-section.reverse .story-visual{order:-1}
@@ -457,7 +484,6 @@ h3.display{font-size:clamp(1.5rem,2.5vw,2rem)}
 .legal-page .note{padding:20px 24px;border-left:4px solid var(--caramel);background:var(--cream-2);border-radius:8px;font-style:italic;color:var(--choc-2);margin:24px 0}
 
 .settings-hero{padding:160px 0 60px;text-align:center}
-.settings-hero .lede{margin:0 auto}
 .settings-wrap{padding:20px 0 120px;max-width:820px;margin:0 auto}
 .settings-group{background:var(--cream-2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:8px 32px;margin-bottom:32px;transition:transform 0.4s ease,box-shadow 0.4s ease}
 .settings-group:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
@@ -480,7 +506,6 @@ h3.display{font-size:clamp(1.5rem,2.5vw,2rem)}
 
 .social-hero{padding:160px 0 60px;text-align:center}
 .social-hero .display{max-width:900px;margin:0 auto 24px}
-.social-hero .lede{margin:0 auto}
 .social-wrap{padding:20px 0 120px;max-width:820px;margin:0 auto}
 .social-card{display:flex;align-items:center;gap:24px;background:var(--cream-2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px;transition:transform 0.5s cubic-bezier(0.2,0.8,0.2,1),box-shadow 0.5s ease,border-color 0.4s ease;transform-style:preserve-3d;will-change:transform;cursor:pointer;text-decoration:none;color:inherit;position:relative;overflow:hidden}
 .social-card::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);transform:skewX(-20deg);transition:left 0.8s ease;pointer-events:none}
@@ -610,14 +635,16 @@ h3.display{font-size:clamp(1.5rem,2.5vw,2rem)}
     </div>
     <div class="cart-items" id="cart-items"></div>
     <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-breakdown">
+        <div class="cart-line"><span>Subtotal</span><span id="cart-subtotal-value">$0.00</span></div>
+        <div class="cart-line"><span>Maryland Sales Tax (6%)</span><span id="cart-tax-value">$0.00</span></div>
+      </div>
       <div class="cart-total">
-        <div>
-          <div class="cart-total-label">Subtotal</div>
-          <div class="cart-total-value" id="cart-total-value">$0.00</div>
-        </div>
+        <span>Total</span>
+        <span id="cart-total-value">$0.00</span>
       </div>
       <button class="btn btn-primary" id="checkout-btn">Proceed to Pre-Order →</button>
-      <div class="cart-footer-note">Pre-order — no charge until products ship. Final prices may change before launch.</div>
+      <div class="cart-footer-note">Pre-order — no charge until products ship. Final prices may change before launch. Tax shown is for Maryland residents (6%).</div>
     </div>
   </aside>
 </div>
@@ -967,7 +994,7 @@ h3.display{font-size:clamp(1.5rem,2.5vw,2rem)}
 
 <!-- ============ CHECKOUT ============ -->
 <section class="view" data-view="checkout">
-  <div class="checkout-hero">
+  <div class="checkout-hero ambient-hero" style="padding:160px 0 40px;text-align:center;">
     <div class="container">
       <span class="eyebrow">Checkout</span>
       <h1 class="display">Almost <em>there.</em></h1>
@@ -989,9 +1016,10 @@ h3.display{font-size:clamp(1.5rem,2.5vw,2rem)}
       <aside class="checkout-summary">
         <h3>Order Summary</h3>
         <div id="checkout-lines"></div>
-        <div class="checkout-subtotal"><span>Estimated subtotal</span><span id="checkout-subtotal">$0.00</span></div>
+        <div class="checkout-subtotal"><span>Subtotal</span><span id="checkout-subtotal">$0.00</span></div>
+        <div class="checkout-tax"><span>Maryland Sales Tax (6%)</span><span id="checkout-tax">$0.00</span></div>
         <div class="checkout-total"><span>Total</span><span id="checkout-total">$0.00</span></div>
-        <div class="checkout-note"><strong>Preview pricing.</strong> No payment will be collected now. Prices shown are placeholders until products launch. We'll confirm availability and final cost by email before charging anything.</div>
+        <div class="checkout-note"><strong>Preview pricing.</strong> No payment will be collected now. Prices shown are placeholders until products launch. We'll confirm availability and final cost by email before charging anything. Sales tax estimated for Maryland (6%).</div>
       </aside>
     </div>
     <div class="checkout-empty" id="checkout-empty" style="display:none;">
@@ -1012,7 +1040,7 @@ h3.display{font-size:clamp(1.5rem,2.5vw,2rem)}
     <div class="container">
       <span class="eyebrow">Our mission</span>
       <h1 class="display char-reveal" data-char-reveal>We believe making healthier choices shouldn't mean <em>giving up the foods you love.</em></h1>
-      <p class="lede" style="margin: 0 auto;">CRAVEUPON aims to rethink traditional snacks through carefully selected ingredients and creative recipes — keeping the taste, texture, and nostalgic feeling intact.</p>
+      <p class="lede">CRAVEUPON aims to rethink traditional snacks through carefully selected ingredients and creative recipes — keeping the taste, texture, and nostalgic feeling intact.</p>
     </div>
   </div>
   <div class="container">
@@ -1119,7 +1147,7 @@ h3.display{font-size:clamp(1.5rem,2.5vw,2rem)}
     <div class="container">
       <span class="eyebrow">Settings</span>
       <h1 class="display char-reveal" data-char-reveal>Your <em>preferences.</em></h1>
-      <p class="lede" style="margin: 0 auto;">Control how CRAVEUPON looks, behaves, and handles your data. Changes save automatically.</p>
+      <p class="lede">Control how CRAVEUPON looks, behaves, and handles your data. Changes save automatically.</p>
     </div>
   </div>
   <div class="container">
@@ -1172,7 +1200,7 @@ h3.display{font-size:clamp(1.5rem,2.5vw,2rem)}
     <h2>Website use</h2>
     <p>This website is provided for informational purposes about CRAVEUPON and its planned products. By using the site, you agree to these terms.</p>
     <h2>Pre-Orders</h2>
-    <p>Products may be pre-ordered before launch. Placing a pre-order does not guarantee availability. No payment is collected until your order ships. Prices displayed are previews and may change before launch.</p>
+    <p>Products may be pre-ordered before launch. Placing a pre-order does not guarantee availability. No payment is collected until your order ships. Prices displayed are previews and may change before launch. Sales tax is estimated at 6% for Maryland residents; final tax will depend on shipping address.</p>
     <h2>No health claims</h2>
     <p>Nothing on this site constitutes medical or nutritional advice. Product ingredients, nutrition facts, and certifications will be published only when finalized.</p>
     <h2>Intellectual property</h2>
@@ -1217,6 +1245,10 @@ h3.display{font-size:clamp(1.5rem,2.5vw,2rem)}
 const CONTACT_ENDPOINT    = "https://formspree.io/f/mjyrvlok";
 const NEWSLETTER_ENDPOINT = "https://formspree.io/f/xdezobda";
 const ORDER_ENDPOINT      = "https://formspree.io/f/mjyrvlok";
+
+// Maryland sales tax rate
+const TAX_RATE = 0.06;
+const TAX_LABEL = "Maryland Sales Tax (6%)";
 
 const PRODUCTS = [
   { id: 'cookies-6pk', name: 'Reimagined Chocolate Chip Cookies', subtitle: '6-pack', price: 8.99, status: 'preorder', art: 'cookie' },
@@ -1507,11 +1539,12 @@ const cartDrawer = document.getElementById('cart-drawer');
 const cartItemsEl = document.getElementById('cart-items');
 const cartFooter = document.getElementById('cart-footer');
 const cartBadge = document.getElementById('cart-badge');
-const cartTotalValue = document.getElementById('cart-total-value');
 
 function findProduct(id) { return PRODUCTS.find(p => p.id === id); }
 function cartCount() { return cart.reduce((s, i) => s + i.qty, 0); }
 function cartSubtotal() { return cart.reduce((sum, item) => { const p = findProduct(item.id); return sum + (p && p.price ? p.price * item.qty : 0); }, 0); }
+function cartTax() { return cartSubtotal() * TAX_RATE; }
+function cartTotal() { return cartSubtotal() + cartTax(); }
 function fmtPrice(n) { return n == null ? 'TBD' : '$' + n.toFixed(2); }
 
 function addToCart(id) {
@@ -1556,8 +1589,13 @@ function renderCart() {
       <button class="cart-item-remove" data-remove="${p.id}">Remove</button>
     </div>`;
   }).join('');
+  const subtotal = cartSubtotal();
+  const tax = cartTax();
+  const total = subtotal + tax;
+  document.getElementById('cart-subtotal-value').textContent = fmtPrice(subtotal);
+  document.getElementById('cart-tax-value').textContent = fmtPrice(tax);
+  document.getElementById('cart-total-value').textContent = fmtPrice(total);
   cartFooter.style.display = 'block';
-  cartTotalValue.textContent = fmtPrice(cartSubtotal());
 }
 
 function openCart() { cartDrawer.classList.add('open'); cartDrawer.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
@@ -1604,6 +1642,7 @@ function renderShop() {
 function renderCheckout() {
   const lines = document.getElementById('checkout-lines');
   const subtotalEl = document.getElementById('checkout-subtotal');
+  const taxEl = document.getElementById('checkout-tax');
   const totalEl = document.getElementById('checkout-total');
   const emptyEl = document.getElementById('checkout-empty');
   const wrapEl = document.getElementById('checkout-wrap');
@@ -1622,8 +1661,11 @@ function renderCheckout() {
     return `<div class="checkout-line"><div class="checkout-line-name">${p.name}<div class="checkout-line-qty">${p.subtitle || ''} · Qty ${item.qty}</div></div><div class="checkout-line-price">${line != null ? fmtPrice(line) : 'TBD'}</div></div>`;
   }).join('');
   const sub = cartSubtotal();
+  const tax = cartTax();
+  const total = sub + tax;
   subtotalEl.textContent = fmtPrice(sub);
-  totalEl.textContent = fmtPrice(sub);
+  if (taxEl) taxEl.textContent = fmtPrice(tax);
+  totalEl.textContent = fmtPrice(total);
 }
 
 const checkoutForm = document.getElementById('checkout-form');
@@ -1653,18 +1695,30 @@ if (checkoutForm) {
     if (hasError) return;
     const orderLines = cart.map(item => { const p = findProduct(item.id); if (!p) return ''; const line = p.price != null ? `$${(p.price * item.qty).toFixed(2)}` : 'TBD'; return `• ${p.name} (${p.subtitle || ''}) × ${item.qty} — ${line}`; }).filter(Boolean).join('\n');
     const subtotal = cartSubtotal();
-    const payload = { _subject: `CRAVEUPON Pre-Order — ${name}`, type: 'pre-order', name, email, address, notes, order: orderLines, subtotal: subtotal > 0 ? `$${subtotal.toFixed(2)} (preview)` : 'TBD', itemsJSON: JSON.stringify(cart) };
+    const tax = cartTax();
+    const total = subtotal + tax;
+    const payload = {
+      _subject: `CRAVEUPON Pre-Order — ${name}`,
+      type: 'pre-order',
+      name, email, address, notes,
+      order: orderLines,
+      subtotal: subtotal > 0 ? `$${subtotal.toFixed(2)} (preview)` : 'TBD',
+      tax: tax > 0 ? `$${tax.toFixed(2)} (Maryland 6%)` : '$0.00',
+      total: total > 0 ? `$${total.toFixed(2)} (preview incl. tax)` : 'TBD',
+      taxRate: `${(TAX_RATE * 100).toFixed(0)}% Maryland`,
+      itemsJSON: JSON.stringify(cart)
+    };
     const submitBtn = document.getElementById('checkout-submit');
     submitBtn.disabled = true;
     checkoutMsg.textContent = 'Submitting your pre-order…'; checkoutMsg.className = 'form-msg';
     try {
       const res = await fetch(ORDER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
       if (!res.ok) throw new Error('Request failed');
-      checkoutMsg.textContent = 'Pre-order received! We\u2019ll email you to confirm availability and next steps.';
+      checkoutMsg.textContent = `Pre-order received! Estimated total: ${fmtPrice(total)} (incl. ${(TAX_RATE * 100).toFixed(0)}% MD tax). We'll email you to confirm.`;
       checkoutMsg.className = 'form-msg success';
       checkoutForm.reset();
       cart = []; saveCart(); updateCartBadge(); renderCart(); renderCheckout();
-      setTimeout(() => { location.hash = '#/'; }, 3000);
+      setTimeout(() => { location.hash = '#/'; }, 3500);
     } catch (err) {
       checkoutMsg.textContent = 'Something went wrong. Please try again, or email us via the contact form.';
       checkoutMsg.className = 'form-msg error';
@@ -1738,9 +1792,6 @@ if (newsletterForm) {
   });
 }
 
-/* =========================================================
-   CINEMATIC 3D SCENE — uses region bounds for scroll
-   ========================================================= */
 import * as THREE from 'three';
 let cineScene, cineCamera, cineRenderer, cineCookieGroup, cineCookieMesh;
 let cineSparks, cineSparkData = [];
@@ -1993,7 +2044,6 @@ function cineAnimate() {
   const deltaTime = cineClock.getDelta();
   if (!document.body.classList.contains('cinematic-active')) return;
 
-  // Scroll progress within the cinematic region only
   const region = document.querySelector('.cinematic-scroll-region');
   if (!region || !cineCanvasEl) return;
   const regionTop = region.offsetTop;
@@ -2002,7 +2052,6 @@ function cineAnimate() {
   const scrollInRegion = Math.max(0, Math.min(window.scrollY - regionTop, maxRegionScroll));
   const targetScroll = scrollInRegion / maxRegionScroll;
 
-  // Hide canvas once we've scrolled past the region
   const regionBottomDoc = regionTop + regionHeight;
   const past = window.scrollY + window.innerHeight > regionBottomDoc + 20;
   cineCanvasEl.style.opacity = past ? '0' : '1';
