@@ -23,7 +23,6 @@
 html{scroll-behavior:smooth}
 body{background:var(--cream);color:var(--choc);font-family:var(--font-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background 0.6s ease,color 0.6s ease}
 
-/* Global custom cursor */
 body.has-custom-cursor{cursor:none}
 body.has-custom-cursor *{cursor:none}
 body.has-custom-cursor input,body.has-custom-cursor textarea,body.has-custom-cursor select{cursor:text !important}
@@ -102,6 +101,7 @@ body.mode-dark .cart-item-art{background:#14100c}
 body.mode-dark .qty-btn{background:#14100c;color:#F5EDDD}
 body.mode-dark .checkout-form,body.mode-dark .checkout-summary{background:#221812;border-color:rgba(255,255,255,0.08)}
 body.mode-dark .ambient-chip{opacity:0.55}
+body.mode-dark .home-below-cinematic{background:#14100c;color:#F5EDDD}
 
 body.force-reduced-motion *,body.force-reduced-motion *::before,body.force-reduced-motion *::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important}
 
@@ -110,10 +110,8 @@ a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:none;background:none}
 ::selection{background:var(--choc);color:var(--cream)}
 
-/* Cinematic home */
-body.cinematic-active{min-height:900vh;background:#000;color:#fff}
-body.cinematic-active .scroll-progress{display:none}
-body.cinematic-active .site-footer{display:none}
+/* ===== CINEMATIC HOME ===== */
+body.cinematic-active{background:#000;color:#fff}
 body.cinematic-active .site-nav{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid rgba(255,255,255,0.06);padding:20px 60px}
 body.cinematic-active .nav-links{background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.1)}
 body.cinematic-active .nav-link{color:rgba(255,255,255,0.7)}
@@ -123,55 +121,40 @@ body.cinematic-active .toggle-3d:hover{background:rgba(255,255,255,0.15)}
 body.cinematic-active .icon-btn,body.cinematic-active .menu-btn,body.cinematic-active .cart-btn{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.15);color:#fff}
 body.cinematic-active .icon-btn:hover,body.cinematic-active .menu-btn:hover,body.cinematic-active .cart-btn:hover{background:rgba(255,255,255,0.12)}
 
+.cinematic-scroll-region{position:relative;height:400vh}
+
 #cinematic-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;outline:none;display:none;pointer-events:none}
 body.cinematic-active #cinematic-canvas{display:block}
 
 .cinematic-overlay{position:fixed;inset:0;z-index:10;pointer-events:none;display:none}
 body.cinematic-active .cinematic-overlay{display:block}
 
-.cinematic-slide{position:absolute;bottom:12%;opacity:0;transform:translateY(20px);transition:opacity 0.8s cubic-bezier(0.25,1,0.5,1),transform 0.8s cubic-bezier(0.25,1,0.5,1);pointer-events:none}
+.cinematic-slide{position:absolute;bottom:14%;left:60px;right:auto;max-width:min(600px,calc(48vw - 60px));opacity:0;transform:translateY(20px);transition:opacity 0.8s cubic-bezier(0.25,1,0.5,1),transform 0.8s cubic-bezier(0.25,1,0.5,1);pointer-events:none}
 .cinematic-slide.active{opacity:1;transform:none;pointer-events:auto}
-.cinematic-slide-title{font-family:var(--font-cinematic);font-size:clamp(2.5rem,7.5vw,7.5rem);line-height:1.0;font-weight:400;letter-spacing:2px;color:#fff6ed;margin-bottom:20px;display:block}
+
+.cinematic-slide-title{font-family:var(--font-cinematic);font-size:clamp(2.5rem,5vw,5rem);line-height:1.0;font-weight:400;letter-spacing:2px;color:#fff6ed;margin-bottom:20px;display:block}
 .cinematic-slide-title .cine-char{display:inline-block;opacity:0;transform:translateY(50px);filter:blur(12px);transition:opacity 0.8s cubic-bezier(0.25,1,0.5,1),transform 0.8s cubic-bezier(0.25,1,0.5,1),filter 0.8s cubic-bezier(0.25,1,0.5,1)}
 .cinematic-slide.active .cine-char{opacity:1;transform:translateY(0);filter:blur(0)}
-.cinematic-slide-desc{font-size:15px;line-height:1.7;font-weight:300;color:rgba(255,255,255,0.82);letter-spacing:0.3px;opacity:0;transform:translateY(30px);transition:opacity 0.8s cubic-bezier(0.25,1,0.5,1) 0.4s,transform 0.8s cubic-bezier(0.25,1,0.5,1) 0.4s}
+
+.cinematic-slide-desc{font-size:15px;line-height:1.7;font-weight:300;color:rgba(255,255,255,0.82);letter-spacing:0.3px;opacity:0;transform:translateY(30px);transition:opacity 0.8s cubic-bezier(0.25,1,0.5,1) 0.4s,transform 0.8s cubic-bezier(0.25,1,0.5,1) 0.4s;max-width:100%}
 .cinematic-slide.active .cinematic-slide-desc{opacity:1;transform:none}
+
+.cinematic-slide[data-cslide="1"] .cine-desc-row{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.cinematic-slide[data-cslide="1"] .cine-col-1,
+.cinematic-slide[data-cslide="1"] .cine-col-2{position:static;width:100%;max-width:100%}
+
 .cinematic-cta{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:14px 26px;background:#fff;color:#000;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;opacity:0;transform:translateY(20px);transition:opacity 0.8s cubic-bezier(0.25,1,0.5,1) 0.6s,transform 0.8s cubic-bezier(0.25,1,0.5,1) 0.6s,background 0.3s,box-shadow 0.3s;pointer-events:auto}
 .cinematic-slide.active .cinematic-cta{opacity:1;transform:none}
 .cinematic-cta:hover{background:var(--caramel);box-shadow:0 12px 32px rgba(198,138,84,0.4)}
-.cinematic-slide[data-cslide="1"]{left:60px;right:60px}
-.cinematic-slide[data-cslide="1"] .cine-desc-row{position:relative;display:flex;width:100%;margin-top:4px}
-.cinematic-slide[data-cslide="1"] .cine-col-1{width:calc(25vw - 60px);max-width:calc(25vw - 60px)}
-.cinematic-slide[data-cslide="1"] .cine-col-2{position:absolute;left:calc(25vw + 40px);width:calc(25vw - 60px);max-width:calc(25vw - 60px)}
-.cinematic-slide[data-cslide="2"]{left:calc(25vw + 40px);right:60px;max-width:calc(50vw)}
-.cinematic-slide[data-cslide="3"]{left:calc(50vw + 20px);right:60px;max-width:calc(50vw)}
-.cinematic-slide[data-cslide="4"]{left:25%;right:25%;text-align:center}
-.cinematic-slide[data-cslide="4"] .cinematic-slide-desc{max-width:500px;margin:0 auto}
-.cinematic-image-mask{position:fixed;top:90px;left:60px;width:calc(25vw - 60px);aspect-ratio:1/1;overflow:hidden;z-index:2;pointer-events:none;clip-path:inset(0 0 100% 0);transition:clip-path 1.8s cubic-bezier(0.16,1,0.3,1),opacity 0.8s ease;opacity:0;display:none}
-body.cinematic-active .cinematic-image-mask{display:block}
-.cinematic-image-mask.active{clip-path:inset(0 0 0 0);opacity:1}
-.cinematic-image-mask svg{width:100%;height:100%}
-.cinematic-grid-h{position:fixed;top:70px;left:0;right:0;width:100%;height:1px;background:rgba(255,255,255,0.12);z-index:5;pointer-events:none;display:none}
-body.cinematic-active .cinematic-grid-h{display:block}
-.cinematic-grid-lines{position:fixed;top:0;left:40px;right:40px;width:calc(100% - 80px);height:100vh;display:none;justify-content:space-between;z-index:5;pointer-events:none}
-body.cinematic-active .cinematic-grid-lines{display:flex}
-.cine-grid-line{position:relative;width:1px;height:100%;background:rgba(255,255,255,0.12)}
-.cine-grid-line:nth-child(3){margin-top:70px;height:calc(100vh - 70px)}
-.cine-grid-dot{position:absolute;left:50%;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.35);box-shadow:0 0 4px rgba(255,255,255,0.15)}
-.cine-story-dashes{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:12px}
-.cine-story-dash{width:2px;height:40px;background:rgba(255,255,255,0.15);border-radius:2px}
-.cine-story-dash-fill{width:100%;height:0%;background:#ffffff;border-radius:2px}
+
 @media (max-width:900px){
   body.cinematic-active .site-nav{padding:14px 20px}
-  .cinematic-slide[data-cslide="1"]{left:20px;right:20px;bottom:10%}
-  .cinematic-slide[data-cslide="1"] .cine-desc-row{flex-direction:column;gap:16px}
-  .cinematic-slide[data-cslide="1"] .cine-col-1,.cinematic-slide[data-cslide="1"] .cine-col-2{position:static;width:100%;max-width:100%}
-  .cinematic-slide[data-cslide="2"],.cinematic-slide[data-cslide="3"]{left:20px;right:20px;max-width:100%;bottom:10%}
-  .cinematic-slide[data-cslide="4"]{left:20px;right:20px;bottom:12%}
-  .cinematic-grid-lines{left:16px;right:16px;width:calc(100% - 32px)}
-  .cinematic-image-mask{display:none !important}
-  .cinematic-slide-title{font-size:clamp(2rem,10vw,4rem)}
+  .cinematic-slide,.cinematic-slide[data-cslide="1"],.cinematic-slide[data-cslide="2"],.cinematic-slide[data-cslide="3"],.cinematic-slide[data-cslide="4"]{left:20px;right:20px;max-width:calc(100% - 40px);bottom:10%;text-align:center}
+  .cinematic-slide[data-cslide="1"] .cine-desc-row{flex-direction:column}
+  .cinematic-slide-title{font-size:clamp(2rem,9vw,3.5rem)}
 }
+
+.home-below-cinematic{position:relative;z-index:20;background:var(--cream);color:var(--choc)}
 
 /* Ambient hero for other pages */
 .ambient-hero{position:relative;overflow:hidden;padding:160px 24px 100px;text-align:center}
@@ -185,7 +168,6 @@ body.cinematic-active .cinematic-grid-lines{display:flex}
 .ambient-chip.a5{width:28px;height:24px;top:50%;left:46%;animation-duration:18s;animation-delay:-2s}
 @keyframes floatChip{0%,100%{transform:translate(0,0) rotate(0deg) rotateX(0deg)}25%{transform:translate(20px,-30px) rotate(90deg) rotateX(20deg)}50%{transform:translate(-15px,-60px) rotate(180deg) rotateX(0deg)}75%{transform:translate(10px,-20px) rotate(270deg) rotateX(-20deg)}}
 
-/* Character-split reveal */
 .char-reveal .cr-char{display:inline-block;opacity:0;transform:translateY(20px);filter:blur(8px);transition:opacity 0.7s cubic-bezier(0.25,1,0.5,1),transform 0.7s cubic-bezier(0.25,1,0.5,1),filter 0.7s cubic-bezier(0.25,1,0.5,1)}
 .char-reveal.visible .cr-char{opacity:1;transform:none;filter:none}
 
@@ -214,7 +196,6 @@ body.mode-dark .icon-btn .icon-sun{opacity:1;transform:rotate(0deg) scale(1)}
 .icon-btn.settings-btn svg{transform:none !important;opacity:1 !important}
 .icon-btn.settings-btn:hover{transform:translateY(-2px) rotate(45deg) scale(1.05)}
 
-/* Cart button */
 .cart-btn{width:42px;height:42px;border-radius:999px;background:var(--cream-2);border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.25s ease,transform 0.3s ease;position:relative;color:var(--choc)}
 .cart-btn:hover{background:var(--beige);transform:translateY(-2px) scale(1.05)}
 .cart-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -222,7 +203,6 @@ body.mode-dark .icon-btn .icon-sun{opacity:1;transform:rotate(0deg) scale(1)}
 body.mode-dark .cart-badge{border-color:#14100c}
 .cart-badge.bump{transform:scale(1.3)}
 
-/* Cart drawer */
 .cart-drawer{position:fixed;inset:0;z-index:300;pointer-events:none}
 .cart-drawer.open{pointer-events:auto}
 .cart-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.6);opacity:0;transition:opacity 0.3s}
@@ -243,7 +223,7 @@ body.mode-dark .cart-badge{border-color:#14100c}
 .cart-item-info{flex:1;min-width:0}
 .cart-item-name{font-weight:600;margin-bottom:2px;font-size:0.92rem;line-height:1.3}
 .cart-item-sub{color:var(--muted);font-size:0.78rem;margin-bottom:8px}
-.cart-item-price{color:var(--caramel-2);font-weight:600;font-size:0.9rem}
+.cart-item-price{color:var(--caramel-2);font-weight:600;font-size:0.9rem;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .cart-item-qty{display:flex;align-items:center;gap:10px;margin-top:10px}
 .qty-btn{width:26px;height:26px;border-radius:50%;background:var(--cream-2);border:1px solid var(--border-strong);font-weight:700;font-size:0.9rem;color:var(--choc);display:flex;align-items:center;justify-content:center;transition:background 0.2s}
 .qty-btn:hover{background:var(--beige)}
@@ -257,7 +237,6 @@ body.mode-dark .cart-badge{border-color:#14100c}
 .cart-footer .btn{width:100%;justify-content:center}
 .cart-footer-note{font-size:0.75rem;color:var(--muted);margin-top:12px;text-align:center;line-height:1.5}
 
-/* Shop page */
 .shop-hero{padding:160px 0 60px;text-align:center}
 .shop-hero .display{max-width:900px;margin:0 auto 24px}
 .shop-hero .lede{margin:0 auto}
@@ -281,7 +260,6 @@ body.mode-dark .cart-badge{border-color:#14100c}
 .shop-card.coming-soon .shop-card-coming{display:block}
 .shop-card-coming a{color:var(--caramel-2);text-decoration:underline;font-style:normal;font-weight:600}
 
-/* Checkout */
 .checkout-hero{padding:160px 0 40px;text-align:center}
 .checkout-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;padding:40px 0 120px;align-items:start}
 @media (max-width:900px){.checkout-wrap{grid-template-columns:1fr;gap:32px}}
@@ -293,16 +271,14 @@ body.mode-dark .cart-badge{border-color:#14100c}
 .checkout-line{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);font-size:0.92rem;gap:12px}
 .checkout-line:last-of-type{border-bottom:none}
 .checkout-line-name{flex:1;color:var(--choc-2)}
-.checkout-line-qty{color:var(--muted);font-size:0.82rem;white-space:nowrap}
+.checkout-line-qty{color:var(--muted);font-size:0.82rem}
 .checkout-line-price{font-weight:600;color:var(--caramel-2);white-space:nowrap}
 .checkout-subtotal{display:flex;justify-content:space-between;padding:16px 0;border-top:2px solid var(--border);margin-top:16px;font-size:0.95rem;color:var(--muted)}
 .checkout-total{display:flex;justify-content:space-between;font-size:1.4rem;font-weight:700;font-family:var(--font-display);padding-top:8px}
 .checkout-note{font-size:0.78rem;color:var(--muted);margin-top:20px;line-height:1.6;padding:14px 16px;background:rgba(198,138,84,0.1);border-left:3px solid var(--caramel);border-radius:6px}
 .checkout-empty{text-align:center;padding:60px 20px;color:var(--muted)}
-
 @media (max-width:900px){.checkout-summary{position:static}}
 
-/* Existing shared styles */
 .fullscreen-menu{position:fixed;inset:0;z-index:200;background:var(--cream);display:flex;flex-direction:column;padding:100px 40px 40px;opacity:0;pointer-events:none;transform:translateY(-24px) rotateX(-4deg);transform-origin:center top;transition:opacity 0.4s ease,transform 0.5s cubic-bezier(0.2,0.8,0.2,1);perspective:1200px;overflow:hidden}
 .fullscreen-menu.open{opacity:1;pointer-events:auto;transform:none}
 .fullscreen-menu::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 90% 10%,rgba(232,122,58,0.12) 0%,transparent 60%),radial-gradient(circle at 10% 90%,rgba(74,124,89,0.1) 0%,transparent 60%);pointer-events:none}
@@ -325,7 +301,6 @@ body.mode-dark .cart-badge{border-color:#14100c}
 .fullscreen-menu.open .fullscreen-menu-link:nth-child(6){transition-delay:0.31s}
 .fullscreen-menu.open .fullscreen-menu-link:nth-child(7){transition-delay:0.36s}
 .fullscreen-menu.open .fullscreen-menu-link:nth-child(8){transition-delay:0.41s}
-.fullscreen-menu.open .fullscreen-menu-link:nth-child(9){transition-delay:0.46s}
 .fullscreen-menu-link:hover{color:var(--caramel-2);padding-left:20px}
 .fullscreen-menu-link .num{font-family:var(--font-body);font-size:0.9rem;color:var(--muted);font-weight:500;letter-spacing:0.05em}
 .fullscreen-close{position:absolute;top:24px;right:24px;width:48px;height:48px;border-radius:999px;background:var(--choc);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;transition:transform 0.4s cubic-bezier(0.2,0.8,0.2,1),background 0.3s ease}
@@ -554,7 +529,6 @@ h3.display{font-size:clamp(1.5rem,2.5vw,2rem)}
 </head>
 <body class="mode-dark mode-3d cinematic-active has-custom-cursor">
 
-<!-- Global custom cursor -->
 <div class="cinematic-cursor-inner" id="global-cursor-inner"></div>
 <div class="cinematic-cursor-outer" id="global-cursor-outer"></div>
 
@@ -650,60 +624,181 @@ h3.display{font-size:clamp(1.5rem,2.5vw,2rem)}
 
 <main id="app">
 
-<!-- ============ HOME - CINEMATIC ============ -->
+<!-- ============ HOME ============ -->
 <section class="view active" data-view="home">
-  <canvas id="cinematic-canvas"></canvas>
-  <div class="cinematic-image-mask" id="cinematic-image-mask" aria-hidden="true">
-    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="cineArtCookie" cx="38%" cy="30%"><stop offset="0" stop-color="#E5B584"/><stop offset="0.5" stop-color="#C68A54"/><stop offset="1" stop-color="#8E5A30"/></radialGradient>
-        <radialGradient id="cineArtBg" cx="50%" cy="50%"><stop offset="0" stop-color="#1a120a"/><stop offset="1" stop-color="#000"/></radialGradient>
-      </defs>
-      <rect width="200" height="200" fill="url(#cineArtBg)"/>
-      <path d="M100 22 C 148 22, 180 52, 182 95 C 184 135, 156 172, 114 182 C 74 191, 34 178, 22 140 C 10 102, 22 56, 58 32 C 72 24, 86 22, 100 22 Z" fill="url(#cineArtCookie)"/>
-      <g fill="#2A1608"><ellipse cx="72" cy="68" rx="9" ry="8"/><ellipse cx="122" cy="58" rx="11" ry="9"/><ellipse cx="148" cy="98" rx="8" ry="9"/><ellipse cx="92" cy="108" rx="10" ry="8"/><ellipse cx="132" cy="134" rx="9" ry="8"/><ellipse cx="66" cy="138" rx="8" ry="9"/><ellipse cx="108" cy="152" rx="7" ry="7"/><ellipse cx="48" cy="102" rx="6" ry="7"/></g>
-    </svg>
-  </div>
-  <div class="cinematic-overlay">
-    <div class="cinematic-slide" data-cslide="1">
-      <span class="cinematic-slide-title">Your Favorites,<br>Reimagined.</span>
-      <div class="cine-desc-row">
-        <p class="cinematic-slide-desc cine-col-1">Better-for-you versions of the snacks you already love. Same nostalgic feeling, a fresh new approach.</p>
-        <p class="cinematic-slide-desc cine-col-2">CRAVEUPON makes healthier takes on everyday favorites without losing the delicious flavors, textures, or nostalgic feel that make them special.</p>
+
+  <div class="cinematic-scroll-region">
+    <canvas id="cinematic-canvas"></canvas>
+    <div class="cinematic-overlay">
+      <div class="cinematic-slide" data-cslide="1">
+        <span class="cinematic-slide-title">Your Favorites,<br>Reimagined.</span>
+        <div class="cine-desc-row">
+          <p class="cinematic-slide-desc cine-col-1">Better-for-you versions of the snacks you already love. Same nostalgic feeling, a fresh new approach.</p>
+          <p class="cinematic-slide-desc cine-col-2">CRAVEUPON makes healthier takes on everyday favorites without losing the delicious flavors, textures, or nostalgic feel that make them special.</p>
+        </div>
+        <a href="#/shop" class="cinematic-cta">Shop Now →</a>
       </div>
-      <a href="#/shop" class="cinematic-cta">Shop Now →</a>
-    </div>
-    <div class="cinematic-slide" data-cslide="2">
-      <span class="cinematic-slide-title">Snacking,<br>Rethought.</span>
-      <p class="cinematic-slide-desc">We rebuild the treats you already love — starting with cookies. Carefully selected ingredients. Creative recipes. Flavor and texture intact.</p>
-      <a href="#/story" class="cinematic-cta">Discover Our Story →</a>
-    </div>
-    <div class="cinematic-slide" data-cslide="3">
-      <span class="cinematic-slide-title">Chocolate<br>Chip Cookies</span>
-      <p class="cinematic-slide-desc">A classic chocolate chip cookie reimagined with a healthier approach while preserving the delicious flavor and satisfying texture people expect from their favorite cookies.</p>
-      <a href="#/shop" class="cinematic-cta">Pre-Order →</a>
-    </div>
-    <div class="cinematic-slide" data-cslide="4">
-      <span class="cinematic-slide-title">Be the<br>First.</span>
-      <p class="cinematic-slide-desc">Stay connected with CRAVEUPON and be among the first to hear about our products, updates, and upcoming launches.</p>
-      <a href="#/contact" class="cinematic-cta">Get in Touch →</a>
-    </div>
-  </div>
-  <div class="cinematic-grid-h" aria-hidden="true"></div>
-  <div class="cinematic-grid-lines" aria-hidden="true">
-    <div class="cine-grid-line"><div class="cine-grid-dot"></div><div class="cine-grid-dot"></div></div>
-    <div class="cine-grid-line"><div class="cine-grid-dot"></div><div class="cine-grid-dot"></div></div>
-    <div class="cine-grid-line"><div class="cine-grid-dot"></div><div class="cine-grid-dot"></div></div>
-    <div class="cine-grid-line"><div class="cine-grid-dot"></div><div class="cine-grid-dot"></div></div>
-    <div class="cine-grid-line">
-      <div class="cine-grid-dot"></div><div class="cine-grid-dot"></div>
-      <div class="cine-story-dashes">
-        <div class="cine-story-dash"><div class="cine-story-dash-fill" id="cine-dash-1"></div></div>
-        <div class="cine-story-dash"><div class="cine-story-dash-fill" id="cine-dash-2"></div></div>
-        <div class="cine-story-dash"><div class="cine-story-dash-fill" id="cine-dash-3"></div></div>
-        <div class="cine-story-dash"><div class="cine-story-dash-fill" id="cine-dash-4"></div></div>
+      <div class="cinematic-slide" data-cslide="2">
+        <span class="cinematic-slide-title">Snacking,<br>Rethought.</span>
+        <p class="cinematic-slide-desc">We rebuild the treats you already love — starting with cookies. Carefully selected ingredients. Creative recipes. Flavor and texture intact.</p>
+        <a href="#/story" class="cinematic-cta">Discover Our Story →</a>
+      </div>
+      <div class="cinematic-slide" data-cslide="3">
+        <span class="cinematic-slide-title">Chocolate<br>Chip Cookies</span>
+        <p class="cinematic-slide-desc">A classic chocolate chip cookie reimagined with a healthier approach while preserving the delicious flavor and satisfying texture people expect from their favorite cookies.</p>
+        <a href="#/shop" class="cinematic-cta">Pre-Order →</a>
+      </div>
+      <div class="cinematic-slide" data-cslide="4">
+        <span class="cinematic-slide-title">Be the<br>First.</span>
+        <p class="cinematic-slide-desc">Stay connected with CRAVEUPON and be among the first to hear about our products, updates, and upcoming launches.</p>
+        <a href="#/contact" class="cinematic-cta">Get in Touch →</a>
       </div>
     </div>
+  </div>
+
+  <div class="home-below-cinematic">
+
+    <div class="section">
+      <div class="container">
+        <div class="intro-grid">
+          <div class="intro-copy reveal">
+            <span class="eyebrow">Snacking, rethought</span>
+            <h2 class="display" style="margin-bottom: 24px;">We rebuild the treats you <em>already love.</em></h2>
+            <p class="lede" style="margin-bottom: 16px;">CRAVEUPON is a modern snack company making better-for-you versions of the treats people already know. We create healthier takes on everyday favorites without losing the delicious flavors, satisfying textures, or nostalgic feel that make them special.</p>
+            <p class="lede">At CRAVEUPON, we believe enjoying your favorite snacks and making more thoughtful food choices should go hand in hand.</p>
+            <div class="intro-stats">
+              <div class="stat"><div class="stat-num" data-count="1" data-format="pad">01</div><div class="stat-label">Product line in development</div></div>
+              <div class="stat"><div class="stat-num" data-count="4" data-format="pad">04</div><div class="stat-label">Snack categories planned</div></div>
+              <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Favorites still to reimagine</div></div>
+            </div>
+          </div>
+          <div class="intro-visual reveal" data-parallax="0.08" data-scroll-3d="0.5">
+            <svg class="cookie-art" viewBox="0 0 200 200">
+              <defs><radialGradient id="cgIntro" cx="38%" cy="30%"><stop offset="0" stop-color="#E5B584"/><stop offset="0.5" stop-color="#C68A54"/><stop offset="1" stop-color="#8E5A30"/></radialGradient></defs>
+              <path d="M100 22 C 148 22, 180 52, 182 95 C 184 135, 156 172, 114 182 C 74 191, 34 178, 22 140 C 10 102, 22 56, 58 32 C 72 24, 86 22, 100 22 Z" fill="url(#cgIntro)"/>
+              <g fill="#2A1608"><ellipse cx="72" cy="68" rx="9" ry="8"/><ellipse cx="122" cy="58" rx="11" ry="9"/><ellipse cx="148" cy="98" rx="8" ry="9"/><ellipse cx="92" cy="108" rx="10" ry="8"/><ellipse cx="132" cy="134" rx="9" ry="8"/><ellipse cx="66" cy="138" rx="8" ry="9"/><ellipse cx="108" cy="152" rx="7" ry="7"/><ellipse cx="48" cy="102" rx="6" ry="7"/><ellipse cx="108" cy="34" rx="6" ry="5"/></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-tight">
+      <div class="container">
+        <div class="featured reveal">
+          <div class="featured-art" data-parallax="0.06" data-scroll-3d="0.7">
+            <svg viewBox="0 0 200 200">
+              <defs><radialGradient id="cgFeat" cx="38%" cy="30%"><stop offset="0" stop-color="#E5B584"/><stop offset="0.5" stop-color="#C68A54"/><stop offset="1" stop-color="#8E5A30"/></radialGradient></defs>
+              <path d="M100 22 C 148 22, 180 52, 182 95 C 184 135, 156 172, 114 182 C 74 191, 34 178, 22 140 C 10 102, 22 56, 58 32 C 72 24, 86 22, 100 22 Z" fill="url(#cgFeat)"/>
+              <g fill="#2A1608"><ellipse cx="72" cy="68" rx="9" ry="8"/><ellipse cx="122" cy="58" rx="11" ry="9"/><ellipse cx="148" cy="98" rx="8" ry="9"/><ellipse cx="92" cy="108" rx="10" ry="8"/><ellipse cx="132" cy="134" rx="9" ry="8"/><ellipse cx="66" cy="138" rx="8" ry="9"/><ellipse cx="108" cy="152" rx="7" ry="7"/><ellipse cx="48" cy="102" rx="6" ry="7"/><ellipse cx="108" cy="34" rx="6" ry="5"/><ellipse cx="138" cy="34" rx="5" ry="5"/></g>
+              <g fill="#3D2010" opacity="0.4"><circle cx="60" cy="90" r="2"/><circle cx="140" cy="80" r="2"/><circle cx="100" cy="128" r="2"/><circle cx="80" cy="155" r="2"/></g>
+            </svg>
+          </div>
+          <div class="featured-copy">
+            <span class="featured-badge"><span class="pulse"></span>First Planned Product</span>
+            <h2 class="display" style="margin-bottom: 20px;">Reimagined <em>Chocolate Chip Cookies</em></h2>
+            <p class="lede" style="margin-bottom: 24px;">A classic chocolate chip cookie reimagined with a healthier approach while preserving the delicious flavor and satisfying texture people expect from their favorite cookies.</p>
+            <p class="lede" style="margin-bottom: 32px;">This is the first product on the CRAVEUPON roadmap — the beginning of our reimagining journey.</p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <button class="btn btn-primary" data-add-to-cart="cookies-6pk">Pre-Order →</button>
+              <a href="#/shop" class="btn btn-secondary">Visit Shop</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">Your favorites, reimagined <span class="star">✦</span></span>
+        <span class="marquee-item">Better choices should taste just as good <span class="star">✦</span></span>
+        <span class="marquee-item">First planned product: Reimagined Chocolate Chip Cookies <span class="star">✦</span></span>
+        <span class="marquee-item">Coming soon: Reimagined Brownies &amp; Candies <span class="star">✦</span></span>
+        <span class="marquee-item">Your favorites, reimagined <span class="star">✦</span></span>
+        <span class="marquee-item">Better choices should taste just as good <span class="star">✦</span></span>
+        <span class="marquee-item">First planned product: Reimagined Chocolate Chip Cookies <span class="star">✦</span></span>
+        <span class="marquee-item">Coming soon: Reimagined Brownies &amp; Candies <span class="star">✦</span></span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="container">
+        <div class="section-head center reveal" style="text-align: center; max-width: 720px; margin: 0 auto 64px;">
+          <span class="eyebrow">Our product collection</span>
+          <h2 class="display">The road <em>ahead.</em></h2>
+          <p class="lede" style="margin: 24px auto 0;">Four categories. One philosophy. Rethinking everyday treats — starting with cookies.</p>
+        </div>
+        <div class="product-grid">
+          <a href="#/shop" class="product-card tilt reveal" data-scroll-3d="0.4">
+            <div class="product-art">
+              <svg viewBox="0 0 200 200"><defs><radialGradient id="pc1" cx="38%" cy="30%"><stop offset="0" stop-color="#E5B584"/><stop offset="0.5" stop-color="#C68A54"/><stop offset="1" stop-color="#8E5A30"/></radialGradient></defs><path d="M100 22 C 148 22, 180 52, 182 95 C 184 135, 156 172, 114 182 C 74 191, 34 178, 22 140 C 10 102, 22 56, 58 32 C 72 24, 86 22, 100 22 Z" fill="url(#pc1)"/><g fill="#2A1608"><ellipse cx="72" cy="68" rx="9" ry="8"/><ellipse cx="122" cy="58" rx="11" ry="9"/><ellipse cx="148" cy="98" rx="8" ry="9"/><ellipse cx="92" cy="108" rx="10" ry="8"/><ellipse cx="132" cy="134" rx="9" ry="8"/><ellipse cx="66" cy="138" rx="8" ry="9"/><ellipse cx="108" cy="152" rx="7" ry="7"/></g></svg>
+            </div>
+            <span class="product-status status-live">First Planned Product</span>
+            <h3 class="product-title">Cookies</h3>
+            <p class="product-desc">A classic chocolate chip cookie, reimagined with a healthier approach — flavor and texture intact.</p>
+          </a>
+          <a href="#/shop" class="product-card tilt reveal" data-scroll-3d="0.4">
+            <div class="product-art">
+              <svg viewBox="0 0 200 200"><defs><linearGradient id="pc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B3A1E"/><stop offset="1" stop-color="#3A1A0C"/></linearGradient></defs><path d="M40 55 L160 55 Q170 55 170 65 L170 145 Q170 155 160 155 L40 155 Q30 155 30 145 L30 65 Q30 55 40 55 Z" fill="url(#pc2)"/><path d="M40 55 L160 55 L155 80 L45 80 Z" fill="#7A3F22" opacity="0.7"/><g stroke="#2A1206" stroke-width="2" opacity="0.6" fill="none"><path d="M60 95 L70 125"/><path d="M100 88 L110 130"/><path d="M140 98 L130 140"/></g><g fill="#2A1608"><circle cx="75" cy="105" r="4"/><circle cx="125" cy="120" r="5"/><circle cx="95" cy="135" r="4"/></g></svg>
+            </div>
+            <span class="product-status status-soon">Coming Soon</span>
+            <h3 class="product-title">Brownies</h3>
+            <p class="product-desc">Chocolate brownies made with a more thoughtful approach, keeping their rich, indulgent character.</p>
+          </a>
+          <a href="#/shop" class="product-card tilt reveal" data-scroll-3d="0.4">
+            <div class="product-art">
+              <svg viewBox="0 0 200 200"><defs><radialGradient id="pc3" cx="40%" cy="35%"><stop offset="0" stop-color="#FFD6E0"/><stop offset="0.5" stop-color="#F2803C"/><stop offset="1" stop-color="#C75A1E"/></radialGradient></defs><path d="M32 100 L18 72 L24 100 L18 128 Z" fill="#C75A1E"/><path d="M168 100 L182 72 L176 100 L182 128 Z" fill="#C75A1E"/><circle cx="100" cy="100" r="64" fill="url(#pc3)"/><path d="M100 100 m -28 0 a 28 28 0 1 1 56 0 a 28 28 0 1 1 -56 0" stroke="#FFF" stroke-width="5" fill="none" opacity="0.6"/></svg>
+            </div>
+            <span class="product-status status-soon">Coming Soon</span>
+            <h3 class="product-title">Candies</h3>
+            <p class="product-desc">Classic sweet and sour treats reimagined with better-for-you ingredients and a fresh approach.</p>
+          </a>
+          <a href="#/shop" class="product-card tilt reveal" data-scroll-3d="0.4">
+            <div class="product-art">
+              <svg viewBox="0 0 200 200"><path d="M52 45 L148 45 L158 165 L42 165 Z" fill="#4A7C59"/><path d="M52 45 L148 45 L152 62 L48 62 Z" fill="#6BA278"/><path d="M52 45 L62 35 L72 45 L82 35 L92 45 L102 35 L112 45 L122 35 L132 45 L142 35 L148 45" fill="none" stroke="#4A7C59" stroke-width="3"/><rect x="70" y="92" width="60" height="42" rx="8" fill="#FBF7EE" opacity="0.95"/><text x="100" y="119" text-anchor="middle" font-family="Fraunces, serif" font-size="13" font-weight="700" fill="#2B1810">SNACKS</text></svg>
+            </div>
+            <span class="product-status status-soon">Future Expansion</span>
+            <h3 class="product-title">Everyday Snacks</h3>
+            <p class="product-desc">Our long-term goal: explore more popular everyday snacks and develop thoughtful alternatives.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-tight">
+      <div class="philosophy reveal">
+        <div class="container">
+          <h2 class="display">Better choices should <em>taste just as good.</em></h2>
+          <p class="lede">We believe making healthier choices shouldn't mean giving up the foods you love. Through carefully selected ingredients, creative recipes, and ongoing product development, we're rethinking traditional snacks while keeping them delicious, approachable, and affordable.</p>
+          <div class="philosophy-quote">"Your favorite foods, made better. Because better choices should taste just as good."</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-tight">
+      <div class="container">
+        <div class="newsletter reveal">
+          <h2 class="display">Be the <em>first to know.</em></h2>
+          <p class="lede">Stay connected with CRAVEUPON and be among the first to hear about our products, updates, and upcoming launches.</p>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+            <button type="submit">Subscribe</button>
+          </form>
+          <div class="form-msg" id="newsletter-msg" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="final-cta">
+      <div class="container">
+        <h2 class="display reveal">Ready to rethink your <em>favorite snacks?</em></h2>
+        <div class="reveal">
+          <a href="#/contact" class="btn btn-primary magnetic">Get in Touch →</a>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -883,25 +978,10 @@ h3.display{font-size:clamp(1.5rem,2.5vw,2rem)}
     <div class="checkout-wrap" id="checkout-wrap">
       <form class="checkout-form" id="checkout-form" novalidate>
         <h2>Your Details</h2>
-        <div class="form-row">
-          <label for="co-name">Full Name</label>
-          <input type="text" id="co-name" name="name" required autocomplete="name" maxlength="100">
-          <div class="error-text" data-error-for="name"></div>
-        </div>
-        <div class="form-row">
-          <label for="co-email">Email</label>
-          <input type="email" id="co-email" name="email" required autocomplete="email" maxlength="200">
-          <div class="error-text" data-error-for="email"></div>
-        </div>
-        <div class="form-row">
-          <label for="co-address">Shipping Address</label>
-          <textarea id="co-address" name="address" rows="3" required placeholder="Street, City, State/Region, Postal Code, Country"></textarea>
-          <div class="error-text" data-error-for="address"></div>
-        </div>
-        <div class="form-row">
-          <label for="co-notes">Order Notes (optional)</label>
-          <textarea id="co-notes" name="notes" rows="3" maxlength="1000" placeholder="Dietary preferences, special requests, etc."></textarea>
-        </div>
+        <div class="form-row"><label for="co-name">Full Name</label><input type="text" id="co-name" name="name" required autocomplete="name" maxlength="100"><div class="error-text" data-error-for="name"></div></div>
+        <div class="form-row"><label for="co-email">Email</label><input type="email" id="co-email" name="email" required autocomplete="email" maxlength="200"><div class="error-text" data-error-for="email"></div></div>
+        <div class="form-row"><label for="co-address">Shipping Address</label><textarea id="co-address" name="address" rows="3" required placeholder="Street, City, State/Region, Postal Code, Country"></textarea><div class="error-text" data-error-for="address"></div></div>
+        <div class="form-row"><label for="co-notes">Order Notes (optional)</label><textarea id="co-notes" name="notes" rows="3" maxlength="1000" placeholder="Dietary preferences, special requests, etc."></textarea></div>
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
         <button type="submit" class="btn btn-primary magnetic" id="checkout-submit">Submit Pre-Order →</button>
         <div class="form-msg" id="checkout-msg" aria-live="polite"></div>
@@ -909,17 +989,9 @@ h3.display{font-size:clamp(1.5rem,2.5vw,2rem)}
       <aside class="checkout-summary">
         <h3>Order Summary</h3>
         <div id="checkout-lines"></div>
-        <div class="checkout-subtotal">
-          <span>Estimated subtotal</span>
-          <span id="checkout-subtotal">$0.00</span>
-        </div>
-        <div class="checkout-total">
-          <span>Total</span>
-          <span id="checkout-total">$0.00</span>
-        </div>
-        <div class="checkout-note">
-          <strong>Preview pricing.</strong> No payment will be collected now. Prices shown are placeholders until products launch. We'll confirm availability and final cost by email before charging anything.
-        </div>
+        <div class="checkout-subtotal"><span>Estimated subtotal</span><span id="checkout-subtotal">$0.00</span></div>
+        <div class="checkout-total"><span>Total</span><span id="checkout-total">$0.00</span></div>
+        <div class="checkout-note"><strong>Preview pricing.</strong> No payment will be collected now. Prices shown are placeholders until products launch. We'll confirm availability and final cost by email before charging anything.</div>
       </aside>
     </div>
     <div class="checkout-empty" id="checkout-empty" style="display:none;">
@@ -1142,25 +1214,16 @@ h3.display{font-size:clamp(1.5rem,2.5vw,2rem)}
 </footer>
 
 <script type="module">
-/* =========================================================
-   CONFIGURATION
-   ========================================================= */
 const CONTACT_ENDPOINT    = "https://formspree.io/f/mjyrvlok";
 const NEWSLETTER_ENDPOINT = "https://formspree.io/f/xdezobda";
-// ORDER_ENDPOINT — paste a new Formspree endpoint here for orders.
-// For now it falls back to your contact form so orders arrive immediately.
 const ORDER_ENDPOINT      = "https://formspree.io/f/mjyrvlok";
 
-/* PRODUCTS — preview prices. Update before launch. */
 const PRODUCTS = [
   { id: 'cookies-6pk', name: 'Reimagined Chocolate Chip Cookies', subtitle: '6-pack', price: 8.99, status: 'preorder', art: 'cookie' },
   { id: 'brownies-4pk', name: 'Reimagined Brownies', subtitle: '4-pack', price: 9.99, status: 'preorder', art: 'brownie' },
   { id: 'candies-pack', name: 'Reimagined Candies', subtitle: 'variety pack', price: null, status: 'soon', art: 'candy' },
 ];
 
-/* =========================================================
-   SETTINGS
-   ========================================================= */
 const SETTINGS_KEY = 'craveupon-settings';
 const defaultSettings = { darkMode: true, mode3D: true, reducedMotion: false, analytics: false, marketing: false };
 function loadSettings() { try { const raw = localStorage.getItem(SETTINGS_KEY); return raw ? { ...defaultSettings, ...JSON.parse(raw) } : { ...defaultSettings }; } catch { return { ...defaultSettings }; } }
@@ -1198,9 +1261,6 @@ document.getElementById('clear-data').addEventListener('click', () => {
   updateCartBadge();
 });
 
-/* =========================================================
-   GLOBAL CURSOR
-   ========================================================= */
 const cursorInner = document.getElementById('global-cursor-inner');
 const cursorOuter = document.getElementById('global-cursor-outer');
 let curX = window.innerWidth / 2, curY = window.innerHeight / 2;
@@ -1227,9 +1287,6 @@ function cursorLoop() {
 }
 cursorLoop();
 
-/* =========================================================
-   FULL-SCREEN MENU
-   ========================================================= */
 const menuBtn = document.getElementById('menu-btn');
 const fullscreenMenu = document.getElementById('fullscreen-menu');
 const fullscreenClose = document.getElementById('fullscreen-close');
@@ -1262,9 +1319,6 @@ fullscreenLinks.forEach(link => {
   link.addEventListener('pointerleave', () => { link.style.transform = ''; });
 });
 
-/* =========================================================
-   NAV 3D PARALLAX
-   ========================================================= */
 const siteNav = document.getElementById('site-nav');
 const navLogo = document.getElementById('nav-logo');
 siteNav.addEventListener('pointermove', (e) => {
@@ -1288,9 +1342,6 @@ document.querySelectorAll('.nav-link').forEach(link => {
   link.addEventListener('pointerleave', () => { link.style.transform = ''; });
 });
 
-/* =========================================================
-   ROUTER
-   ========================================================= */
 const views = document.querySelectorAll('.view');
 const navLinks = document.querySelectorAll('.nav-link');
 const settingsBtn = document.getElementById('settings-btn');
@@ -1322,35 +1373,24 @@ settingsBtn.addEventListener('click', () => { location.hash = '#/settings'; });
 
 document.getElementById('footer-year').textContent = new Date().getFullYear();
 
-/* =========================================================
-   REVEALS / COUNTERS / SCROLL EFFECTS
-   ========================================================= */
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } });
 }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 function observeReveals() { document.querySelectorAll('.view.active .reveal:not(.visible)').forEach(el => revealObserver.observe(el)); }
 
-/* Char-split reveal for display headings */
 function splitCharHeadings() {
   document.querySelectorAll('.view.active [data-char-reveal]:not(.char-ready)').forEach(h => {
     h.classList.add('char-ready');
     const html = h.innerHTML;
-    let out = '', delay = 0;
-    let inTag = false;
-    let tagBuffer = '';
+    let out = '', delay = 0, inTag = false, tagBuffer = '';
     for (let i = 0; i < html.length; i++) {
       const ch = html[i];
       if (ch === '<') { inTag = true; tagBuffer = ch; }
       else if (inTag) { tagBuffer += ch; if (ch === '>') { inTag = false; out += tagBuffer; tagBuffer = ''; } }
-      else if (ch === ' ') { out += ' '; }
-      else if (ch === '\n') { out += ' '; }
-      else {
-        out += `<span class="cr-char" style="transition-delay:${(delay * 0.02).toFixed(2)}s">${ch}</span>`;
-        delay++;
-      }
+      else if (ch === ' ' || ch === '\n') { out += ' '; }
+      else { out += `<span class="cr-char" style="transition-delay:${(delay * 0.02).toFixed(2)}s">${ch}</span>`; delay++; }
     }
     h.innerHTML = out;
-    // Observe for reveal
     const obs = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) { h.classList.add('visible'); obs.unobserve(h); } });
     }, { threshold: 0.15 });
@@ -1432,7 +1472,6 @@ function updateScroll3D() {
 window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateScrollEffects); } }, { passive: true });
 window.addEventListener('resize', () => requestAnimationFrame(updateScrollEffects));
 
-/* Ambient chip parallax on hero sections */
 const ambientHeroes = document.querySelectorAll('.ambient-hero');
 let ambX = 0, ambY = 0, ambCurX = 0, ambCurY = 0;
 window.addEventListener('pointermove', (e) => {
@@ -1453,22 +1492,12 @@ function ambientLoop() {
 }
 ambientLoop();
 
-/* =========================================================
-   PRODUCT ART (SVG renderers)
-   ========================================================= */
 function productArtSVG(type) {
-  if (type === 'cookie') {
-    return `<svg viewBox="0 0 200 200"><defs><radialGradient id="pa-c" cx="38%" cy="30%"><stop offset="0" stop-color="#E5B584"/><stop offset="0.5" stop-color="#C68A54"/><stop offset="1" stop-color="#8E5A30"/></radialGradient></defs><path d="M100 22 C 148 22, 180 52, 182 95 C 184 135, 156 172, 114 182 C 74 191, 34 178, 22 140 C 10 102, 22 56, 58 32 C 72 24, 86 22, 100 22 Z" fill="url(#pa-c)"/><g fill="#2A1608"><ellipse cx="72" cy="68" rx="9" ry="8"/><ellipse cx="122" cy="58" rx="11" ry="9"/><ellipse cx="148" cy="98" rx="8" ry="9"/><ellipse cx="92" cy="108" rx="10" ry="8"/><ellipse cx="132" cy="134" rx="9" ry="8"/><ellipse cx="66" cy="138" rx="8" ry="9"/><ellipse cx="108" cy="152" rx="7" ry="7"/></g></svg>`;
-  }
-  if (type === 'brownie') {
-    return `<svg viewBox="0 0 200 200"><defs><linearGradient id="pa-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B3A1E"/><stop offset="1" stop-color="#3A1A0C"/></linearGradient></defs><path d="M40 55 L160 55 Q170 55 170 65 L170 145 Q170 155 160 155 L40 155 Q30 155 30 145 L30 65 Q30 55 40 55 Z" fill="url(#pa-b)"/><path d="M40 55 L160 55 L155 80 L45 80 Z" fill="#7A3F22" opacity="0.7"/><g stroke="#2A1206" stroke-width="2" opacity="0.6" fill="none"><path d="M60 95 L70 125"/><path d="M100 88 L110 130"/><path d="M140 98 L130 140"/></g><g fill="#2A1608"><circle cx="75" cy="105" r="4"/><circle cx="125" cy="120" r="5"/><circle cx="95" cy="135" r="4"/></g></svg>`;
-  }
+  if (type === 'cookie') return `<svg viewBox="0 0 200 200"><defs><radialGradient id="pa-c" cx="38%" cy="30%"><stop offset="0" stop-color="#E5B584"/><stop offset="0.5" stop-color="#C68A54"/><stop offset="1" stop-color="#8E5A30"/></radialGradient></defs><path d="M100 22 C 148 22, 180 52, 182 95 C 184 135, 156 172, 114 182 C 74 191, 34 178, 22 140 C 10 102, 22 56, 58 32 C 72 24, 86 22, 100 22 Z" fill="url(#pa-c)"/><g fill="#2A1608"><ellipse cx="72" cy="68" rx="9" ry="8"/><ellipse cx="122" cy="58" rx="11" ry="9"/><ellipse cx="148" cy="98" rx="8" ry="9"/><ellipse cx="92" cy="108" rx="10" ry="8"/><ellipse cx="132" cy="134" rx="9" ry="8"/><ellipse cx="66" cy="138" rx="8" ry="9"/><ellipse cx="108" cy="152" rx="7" ry="7"/></g></svg>`;
+  if (type === 'brownie') return `<svg viewBox="0 0 200 200"><defs><linearGradient id="pa-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B3A1E"/><stop offset="1" stop-color="#3A1A0C"/></linearGradient></defs><path d="M40 55 L160 55 Q170 55 170 65 L170 145 Q170 155 160 155 L40 155 Q30 155 30 145 L30 65 Q30 55 40 55 Z" fill="url(#pa-b)"/><path d="M40 55 L160 55 L155 80 L45 80 Z" fill="#7A3F22" opacity="0.7"/><g stroke="#2A1206" stroke-width="2" opacity="0.6" fill="none"><path d="M60 95 L70 125"/><path d="M100 88 L110 130"/><path d="M140 98 L130 140"/></g><g fill="#2A1608"><circle cx="75" cy="105" r="4"/><circle cx="125" cy="120" r="5"/><circle cx="95" cy="135" r="4"/></g></svg>`;
   return `<svg viewBox="0 0 200 200"><defs><radialGradient id="pa-y" cx="40%" cy="35%"><stop offset="0" stop-color="#FFD6E0"/><stop offset="0.5" stop-color="#F2803C"/><stop offset="1" stop-color="#C75A1E"/></radialGradient></defs><path d="M32 100 L18 72 L24 100 L18 128 Z" fill="#C75A1E"/><path d="M168 100 L182 72 L176 100 L182 128 Z" fill="#C75A1E"/><circle cx="100" cy="100" r="64" fill="url(#pa-y)"/><path d="M100 100 m -28 0 a 28 28 0 1 1 56 0 a 28 28 0 1 1 -56 0" stroke="#FFF" stroke-width="5" fill="none" opacity="0.6"/></svg>`;
 }
 
-/* =========================================================
-   CART
-   ========================================================= */
 const CART_KEY = 'craveupon-cart';
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch { cart = []; }
@@ -1482,12 +1511,7 @@ const cartTotalValue = document.getElementById('cart-total-value');
 
 function findProduct(id) { return PRODUCTS.find(p => p.id === id); }
 function cartCount() { return cart.reduce((s, i) => s + i.qty, 0); }
-function cartSubtotal() {
-  return cart.reduce((sum, item) => {
-    const p = findProduct(item.id);
-    return sum + (p && p.price ? p.price * item.qty : 0);
-  }, 0);
-}
+function cartSubtotal() { return cart.reduce((sum, item) => { const p = findProduct(item.id); return sum + (p && p.price ? p.price * item.qty : 0); }, 0); }
 function fmtPrice(n) { return n == null ? 'TBD' : '$' + n.toFixed(2); }
 
 function addToCart(id) {
@@ -1496,37 +1520,16 @@ function addToCart(id) {
   const existing = cart.find(i => i.id === id);
   if (existing) existing.qty += 1;
   else cart.push({ id, qty: 1 });
-  saveCart();
-  updateCartBadge(true);
-  renderCart();
-  openCart();
+  saveCart(); updateCartBadge(true); renderCart(); openCart();
 }
-function removeFromCart(id) {
-  cart = cart.filter(i => i.id !== id);
-  saveCart();
-  updateCartBadge();
-  renderCart();
-  renderCheckout();
-}
-function setQty(id, qty) {
-  if (qty <= 0) return removeFromCart(id);
-  const item = cart.find(i => i.id === id);
-  if (!item) return;
-  item.qty = qty;
-  saveCart();
-  updateCartBadge();
-  renderCart();
-  renderCheckout();
-}
+function removeFromCart(id) { cart = cart.filter(i => i.id !== id); saveCart(); updateCartBadge(); renderCart(); renderCheckout(); }
+function setQty(id, qty) { if (qty <= 0) return removeFromCart(id); const item = cart.find(i => i.id === id); if (!item) return; item.qty = qty; saveCart(); updateCartBadge(); renderCart(); renderCheckout(); }
 
 function updateCartBadge(bump) {
   const n = cartCount();
   cartBadge.textContent = n;
   cartBadge.style.display = n > 0 ? 'flex' : 'none';
-  if (bump) {
-    cartBadge.classList.add('bump');
-    setTimeout(() => cartBadge.classList.remove('bump'), 250);
-  }
+  if (bump) { cartBadge.classList.add('bump'); setTimeout(() => cartBadge.classList.remove('bump'), 250); }
 }
 
 function renderCart() {
@@ -1569,31 +1572,15 @@ document.addEventListener('click', (e) => {
   const addBtn = e.target.closest('[data-add-to-cart]');
   if (addBtn) { e.preventDefault(); addToCart(addBtn.dataset.addToCart); return; }
   const decBtn = e.target.closest('[data-qty-dec]');
-  if (decBtn) {
-    const id = decBtn.dataset.qtyDec;
-    const it = cart.find(i => i.id === id);
-    if (it) setQty(id, it.qty - 1);
-    return;
-  }
+  if (decBtn) { const id = decBtn.dataset.qtyDec; const it = cart.find(i => i.id === id); if (it) setQty(id, it.qty - 1); return; }
   const incBtn = e.target.closest('[data-qty-inc]');
-  if (incBtn) {
-    const id = incBtn.dataset.qtyInc;
-    const it = cart.find(i => i.id === id);
-    if (it) setQty(id, it.qty + 1);
-    return;
-  }
+  if (incBtn) { const id = incBtn.dataset.qtyInc; const it = cart.find(i => i.id === id); if (it) setQty(id, it.qty + 1); return; }
   const rmBtn = e.target.closest('[data-remove]');
   if (rmBtn) { removeFromCart(rmBtn.dataset.remove); return; }
 });
 
-document.getElementById('checkout-btn').addEventListener('click', () => {
-  closeCart();
-  location.hash = '#/checkout';
-});
+document.getElementById('checkout-btn').addEventListener('click', () => { closeCart(); location.hash = '#/checkout'; });
 
-/* =========================================================
-   SHOP PAGE
-   ========================================================= */
 function renderShop() {
   const grid = document.getElementById('shop-grid');
   if (!grid) return;
@@ -1601,27 +1588,19 @@ function renderShop() {
     const isOrderable = p.status === 'preorder' && p.price != null;
     const class_ = isOrderable ? 'shop-card' : 'shop-card coming-soon';
     const statusClass = p.status === 'preorder' ? 'status-live' : 'status-soon';
-    const statusLabel = p.status === 'preorder' ? 'Pre-Order' : (p.status === 'soon' ? 'Coming Soon' : 'Coming Soon');
-    const priceHTML = p.price != null
-      ? `<div class="shop-card-price">${fmtPrice(p.price)}<span class="preview-tag">Preview</span></div>`
-      : `<div class="shop-card-price">Pricing TBD</div>`;
+    const statusLabel = p.status === 'preorder' ? 'Pre-Order' : 'Coming Soon';
+    const priceHTML = p.price != null ? `<div class="shop-card-price">${fmtPrice(p.price)}<span class="preview-tag">Preview</span></div>` : `<div class="shop-card-price">Pricing TBD</div>`;
     return `<div class="${class_}">
       <div class="shop-card-art">${productArtSVG(p.art)}</div>
       <span class="shop-card-status ${statusClass}">${statusLabel}</span>
       <div class="shop-card-title">${p.name}</div>
       <div class="shop-card-sub">${p.subtitle || ''}</div>
       ${priceHTML}
-      ${isOrderable
-        ? `<button class="btn btn-primary shop-card-cta" data-add-to-cart="${p.id}">Add to Cart</button>`
-        : `<div class="shop-card-coming">Not yet available. <a href="#/contact">Get notified →</a></div>`
-      }
+      ${isOrderable ? `<button class="btn btn-primary shop-card-cta" data-add-to-cart="${p.id}">Add to Cart</button>` : `<div class="shop-card-coming">Not yet available. <a href="#/contact">Get notified →</a></div>`}
     </div>`;
   }).join('');
 }
 
-/* =========================================================
-   CHECKOUT PAGE
-   ========================================================= */
 function renderCheckout() {
   const lines = document.getElementById('checkout-lines');
   const subtotalEl = document.getElementById('checkout-subtotal');
@@ -1629,7 +1608,6 @@ function renderCheckout() {
   const emptyEl = document.getElementById('checkout-empty');
   const wrapEl = document.getElementById('checkout-wrap');
   if (!lines || !subtotalEl || !totalEl) return;
-
   if (cart.length === 0) {
     if (wrapEl) wrapEl.style.display = 'none';
     if (emptyEl) emptyEl.style.display = 'block';
@@ -1637,17 +1615,12 @@ function renderCheckout() {
   }
   if (wrapEl) wrapEl.style.display = '';
   if (emptyEl) emptyEl.style.display = 'none';
-
   lines.innerHTML = cart.map(item => {
     const p = findProduct(item.id);
     if (!p) return '';
     const line = p.price != null ? p.price * item.qty : null;
-    return `<div class="checkout-line">
-      <div class="checkout-line-name">${p.name}<div class="checkout-line-qty">${p.subtitle || ''} · Qty ${item.qty}</div></div>
-      <div class="checkout-line-price">${line != null ? fmtPrice(line) : 'TBD'}</div>
-    </div>`;
+    return `<div class="checkout-line"><div class="checkout-line-name">${p.name}<div class="checkout-line-qty">${p.subtitle || ''} · Qty ${item.qty}</div></div><div class="checkout-line-price">${line != null ? fmtPrice(line) : 'TBD'}</div></div>`;
   }).join('');
-
   const sub = cartSubtotal();
   subtotalEl.textContent = fmtPrice(sub);
   totalEl.textContent = fmtPrice(sub);
@@ -1658,18 +1631,13 @@ const checkoutMsg = document.getElementById('checkout-msg');
 if (checkoutForm) {
   checkoutForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (cart.length === 0) {
-      checkoutMsg.textContent = 'Your cart is empty.';
-      checkoutMsg.className = 'form-msg error';
-      return;
-    }
+    if (cart.length === 0) { checkoutMsg.textContent = 'Your cart is empty.'; checkoutMsg.className = 'form-msg error'; return; }
     const data = new FormData(checkoutForm);
     const name = (data.get('name') || '').toString().trim();
     const email = (data.get('email') || '').toString().trim();
     const address = (data.get('address') || '').toString().trim();
     const notes = (data.get('notes') || '').toString().trim();
     if ((data.get('_gotcha') || '').toString()) return;
-
     let hasError = false;
     const setError = (field, text) => {
       const slot = document.querySelector(`[data-error-for="${field}"]`);
@@ -1681,60 +1649,29 @@ if (checkoutForm) {
     setError('name', name.length < 2 ? 'Please enter your name.' : '');
     setError('email', !validateEmail(email) ? 'Please enter a valid email address.' : '');
     setError('address', address.length < 10 ? 'Please enter your full shipping address.' : '');
-    checkoutMsg.textContent = '';
-    checkoutMsg.className = 'form-msg';
+    checkoutMsg.textContent = ''; checkoutMsg.className = 'form-msg';
     if (hasError) return;
-
-    const orderLines = cart.map(item => {
-      const p = findProduct(item.id);
-      if (!p) return '';
-      const line = p.price != null ? `$${(p.price * item.qty).toFixed(2)}` : 'TBD';
-      return `• ${p.name} (${p.subtitle || ''}) × ${item.qty} — ${line}`;
-    }).filter(Boolean).join('\n');
+    const orderLines = cart.map(item => { const p = findProduct(item.id); if (!p) return ''; const line = p.price != null ? `$${(p.price * item.qty).toFixed(2)}` : 'TBD'; return `• ${p.name} (${p.subtitle || ''}) × ${item.qty} — ${line}`; }).filter(Boolean).join('\n');
     const subtotal = cartSubtotal();
-
-    const payload = {
-      _subject: `CRAVEUPON Pre-Order — ${name}`,
-      type: 'pre-order',
-      name, email, address, notes,
-      order: orderLines,
-      subtotal: subtotal > 0 ? `$${subtotal.toFixed(2)} (preview)` : 'TBD',
-      itemsJSON: JSON.stringify(cart),
-    };
-
+    const payload = { _subject: `CRAVEUPON Pre-Order — ${name}`, type: 'pre-order', name, email, address, notes, order: orderLines, subtotal: subtotal > 0 ? `$${subtotal.toFixed(2)} (preview)` : 'TBD', itemsJSON: JSON.stringify(cart) };
     const submitBtn = document.getElementById('checkout-submit');
     submitBtn.disabled = true;
-    checkoutMsg.textContent = 'Submitting your pre-order…';
-    checkoutMsg.className = 'form-msg';
-
+    checkoutMsg.textContent = 'Submitting your pre-order…'; checkoutMsg.className = 'form-msg';
     try {
-      const res = await fetch(ORDER_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      });
+      const res = await fetch(ORDER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
       if (!res.ok) throw new Error('Request failed');
       checkoutMsg.textContent = 'Pre-order received! We\u2019ll email you to confirm availability and next steps.';
       checkoutMsg.className = 'form-msg success';
       checkoutForm.reset();
-      cart = [];
-      saveCart();
-      updateCartBadge();
-      renderCart();
-      renderCheckout();
+      cart = []; saveCart(); updateCartBadge(); renderCart(); renderCheckout();
       setTimeout(() => { location.hash = '#/'; }, 3000);
     } catch (err) {
       checkoutMsg.textContent = 'Something went wrong. Please try again, or email us via the contact form.';
       checkoutMsg.className = 'form-msg error';
-    } finally {
-      submitBtn.disabled = false;
-    }
+    } finally { submitBtn.disabled = false; }
   });
 }
 
-/* =========================================================
-   FORMS
-   ========================================================= */
 function validateEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
 const contactForm = document.getElementById('contact-form');
 const contactMsg = document.getElementById('contact-msg');
@@ -1777,8 +1714,32 @@ if (contactForm) {
   });
 }
 
+const newsletterForm = document.getElementById('newsletter-form');
+const newsletterMsg = document.getElementById('newsletter-msg');
+if (newsletterForm) {
+  newsletterForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(newsletterForm);
+    const email = (data.get('email') || '').toString().trim();
+    if ((data.get('_gotcha') || '').toString()) return;
+    if (!validateEmail(email)) { newsletterMsg.textContent = 'Please enter a valid email address.'; newsletterMsg.className = 'form-msg error'; return; }
+    const submitBtn = newsletterForm.querySelector('button');
+    submitBtn.disabled = true; newsletterMsg.textContent = 'Submitting…'; newsletterMsg.className = 'form-msg';
+    try {
+      const res = await fetch(NEWSLETTER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ email }) });
+      if (!res.ok) throw new Error('Request failed');
+      newsletterMsg.textContent = "You're on the list. Thanks for joining CRAVEUPON.";
+      newsletterMsg.className = 'form-msg success';
+      newsletterForm.reset();
+    } catch (err) {
+      newsletterMsg.textContent = 'Something went wrong. Please try again later.';
+      newsletterMsg.className = 'form-msg error';
+    } finally { submitBtn.disabled = false; }
+  });
+}
+
 /* =========================================================
-   CINEMATIC 3D SCENE
+   CINEMATIC 3D SCENE — uses region bounds for scroll
    ========================================================= */
 import * as THREE from 'three';
 let cineScene, cineCamera, cineRenderer, cineCookieGroup, cineCookieMesh;
@@ -1791,6 +1752,7 @@ let cineMouseX = 0, cineMouseY = 0;
 let cineTargetMouseX = 0, cineTargetMouseY = 0;
 let cineMode3D = true;
 const cineSizes = { width: window.innerWidth, height: window.innerHeight };
+let cineCanvasEl = null;
 
 function cineCreateSparkTexture() {
   const c = document.createElement('canvas'); c.width = 16; c.height = 16;
@@ -1807,7 +1769,6 @@ function cineCreateBackgroundShader() {
   const fragmentShader = `
     varying vec2 vUv; uniform float uTime; uniform vec2 uResolution; uniform vec2 uMouse; uniform float uScroll; uniform float uIntensity;
     float hash(float n){return fract(sin(n)*43758.5453123);}
-    float noise(in vec3 x){vec3 p=floor(x);vec3 f=fract(x);f=f*f*(3.0-2.0*f);float n=p.x+p.y*57.0+113.0*p.z;return mix(mix(mix(hash(n+0.0),hash(n+1.0),f.x),mix(hash(n+57.0),hash(n+58.0),f.x),f.y),mix(mix(hash(n+113.0),hash(n+114.0),f.x),mix(hash(n+170.0),hash(n+171.0),f.x),f.y),f.z);}
     void main(){
       vec2 uv=(gl_FragCoord.xy-0.5*uResolution.xy)/uResolution.y;
       float aspect=uResolution.x/uResolution.y;
@@ -1984,39 +1945,21 @@ function splitCinematicTitles() {
 }
 
 function cineUpdateSlides(scroll) {
-  for (let i = 1; i <= 4; i++) {
-    const fill = document.getElementById(`cine-dash-${i}`);
-    if (fill) {
-      const start = (i - 1) * 0.25, end = i * 0.25;
-      fill.style.height = `${Math.max(0, Math.min(1, (scroll - start) / (end - start))) * 100}%`;
-    }
-  }
   const isActive = (val, s, e) => val >= s && val <= e;
   const s1 = document.querySelector('.cinematic-slide[data-cslide="1"]');
   const s2 = document.querySelector('.cinematic-slide[data-cslide="2"]');
   const s3 = document.querySelector('.cinematic-slide[data-cslide="3"]');
   const s4 = document.querySelector('.cinematic-slide[data-cslide="4"]');
-  const img2 = document.getElementById('cinematic-image-mask');
   if (s1) s1.classList.toggle('active', isActive(scroll, -0.05, 0.20));
   if (s2) s2.classList.toggle('active', isActive(scroll, 0.28, 0.44));
   if (s3) s3.classList.toggle('active', isActive(scroll, 0.52, 0.68));
   if (s4) s4.classList.toggle('active', isActive(scroll, 0.78, 1.05));
-  if (img2) img2.classList.toggle('active', isActive(scroll, 0.28, 0.44));
-}
-
-function cineUpdateGridDots(scroll) {
-  document.querySelectorAll('.cine-grid-dot').forEach((dot, i) => {
-    const startY = (i * 17) % 80 + 10;
-    let speed = 90 + (i * 55) % 180;
-    if (i % 2 === 0) speed = -speed;
-    dot.style.top = `${(((startY + scroll * speed) % 100) + 100) % 100}%`;
-  });
 }
 
 let cineInitialized = false;
 function initCinematic() {
-  const canvas = document.getElementById('cinematic-canvas');
-  if (!canvas || cineInitialized) return;
+  cineCanvasEl = document.getElementById('cinematic-canvas');
+  if (!cineCanvasEl || cineInitialized) return;
   cineInitialized = true;
   cineScene = new THREE.Scene();
   cineScene.background = new THREE.Color('#000000');
@@ -2025,7 +1968,7 @@ function initCinematic() {
   cineCamera.position.set(0, 0.6, 4.5);
   cineScene.add(cineCamera);
   cineCreateBackgroundShader();
-  cineRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+  cineRenderer = new THREE.WebGLRenderer({ canvas: cineCanvasEl, antialias: true, alpha: false, powerPreference: 'high-performance' });
   cineRenderer.setSize(cineSizes.width, cineSizes.height);
   cineRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   cineRenderer.shadowMap.enabled = true;
@@ -2049,9 +1992,22 @@ function cineAnimate() {
   requestAnimationFrame(cineAnimate);
   const deltaTime = cineClock.getDelta();
   if (!document.body.classList.contains('cinematic-active')) return;
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  const scrollTop = window.scrollY !== undefined ? window.scrollY : (window.pageYOffset || document.documentElement.scrollTop);
-  const targetScroll = maxScroll > 0 ? scrollTop / maxScroll : 0;
+
+  // Scroll progress within the cinematic region only
+  const region = document.querySelector('.cinematic-scroll-region');
+  if (!region || !cineCanvasEl) return;
+  const regionTop = region.offsetTop;
+  const regionHeight = region.offsetHeight;
+  const maxRegionScroll = Math.max(1, regionHeight - window.innerHeight);
+  const scrollInRegion = Math.max(0, Math.min(window.scrollY - regionTop, maxRegionScroll));
+  const targetScroll = scrollInRegion / maxRegionScroll;
+
+  // Hide canvas once we've scrolled past the region
+  const regionBottomDoc = regionTop + regionHeight;
+  const past = window.scrollY + window.innerHeight > regionBottomDoc + 20;
+  cineCanvasEl.style.opacity = past ? '0' : '1';
+  cineCanvasEl.style.pointerEvents = past ? 'none' : 'auto';
+
   cineCurrentScroll += (targetScroll - cineCurrentScroll) * 0.03;
   cineMouseX += (cineTargetMouseX - cineMouseX) * 0.05;
   cineMouseY += (cineTargetMouseY - cineMouseY) * 0.05;
@@ -2099,7 +2055,6 @@ function cineAnimate() {
     cineShaderUniforms.uScroll.value = cineCurrentScroll;
   }
   cineUpdateSlides(cineCurrentScroll);
-  cineUpdateGridDots(cineCurrentScroll);
   cineRenderer.render(cineScene, cineCamera);
 }
 
@@ -2111,9 +2066,6 @@ window.__craveuponCinematic = {
   }
 };
 
-/* =========================================================
-   BOOT
-   ========================================================= */
 applySettings();
 navigate();
 initCinematic();
